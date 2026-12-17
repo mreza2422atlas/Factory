@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>برنامه جامع تولید، قیمت‌گذاری و فروش</title>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>برنامه جامع تولید، قیمتگذاری و فروش</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6fb;color:#1e293b}
@@ -13,6 +12,7 @@ iframe{width:100%;height:100%;border:0;display:block}
 h1{margin:0 0 12px;font-size:2.2rem}h2{font-size:1.2rem;margin:20px 0 8px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .bar input{flex:1;min-width:220px;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;font-family:inherit;font-size:1.1rem}
+.bar .date-range{display:flex;align-items:center;gap:6px;min-width:240px;flex:1}.bar .date-range input{min-width:0;width:100%}
 .bar button{border:1px solid #cbd5e1;background:#fff;border-radius:10px;padding:9px 14px;font-family:inherit;font-weight:600;cursor:pointer}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .kc{border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;background:#f8fafc}.kl{color:#64748b;font-weight:600;font-size:.95rem}.kv{font-size:1.35rem;font-weight:700;margin-top:4px}
@@ -21,7 +21,7 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
 .ln{white-space:nowrap;font-weight:700}.ln small{color:#64748b;font-weight:600;font-size:.75rem}.empty{text-align:center;color:#64748b}
 @media print{@page{size:A4 landscape;margin:6mm}.tabbar,.bar{display:none!important}.tp{display:none!important}#p-report.active{display:block!important;height:auto;overflow:visible;padding:0}.wrap{border:1.5px solid #000}th,td{font-size:10.5px;border-color:#000}.tw{overflow:visible}table{min-width:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<div class="tabbar"><button id="t-prod">برنامه تولید</button><button id="t-price">قیمت گذاری</button><button id="t-sales">اطلاعات جامع فروش</button><button id="t-report">گزارش‌گیری</button></div>
+<div class="tabbar"><button id="t-prod">برنامه تولید</button><button id="t-price">قیمت گذاری</button><button id="t-sales">اطلاعات فروش</button><button id="t-report">گزارشگیری</button></div>
 <div class="tp" id="p-prod"><iframe srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;
 &lt;head&gt;
@@ -234,8 +234,8 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
     th.col-batch { width: 130px; text-align: center; }
     th.col-cons { width: 165px; }
     th.col-price { width: 215px; }
-    th.col-pct { width: 125px; }
-    th.col-cpct { width: 135px; }
+    th.col-pct { width: 190px; }
+    th.col-cpct { width: 85px; }
     th.col-row { width: 65px; text-align: center; }
     td.row-num { text-align: center; }
     th.col-del { width: 60px; }
@@ -409,11 +409,11 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
   &lt;div class=&quot;container&quot;&gt;
 
     &lt;div class=&quot;toolbar&quot;&gt;
-      &lt;select id=&quot;planSelect&quot; title=&quot;برنامه‌های ذخیره‌شده&quot;&gt;&lt;/select&gt;
+      &lt;select id=&quot;planSelect&quot; title=&quot;برنامههای ذخیرهشده&quot;&gt;&lt;/select&gt;
       &lt;button class=&quot;btn-outline&quot; id=&quot;newPlanBtn&quot;&gt;+ برنامه جدید&lt;/button&gt;
       &lt;button class=&quot;btn-outline&quot; id=&quot;deletePlanBtn&quot;&gt;حذف این برنامه&lt;/button&gt;
       &lt;button class=&quot;btn-primary&quot; id=&quot;addRowBtn&quot;&gt;+ افزودن ماده&lt;/button&gt;
-      &lt;button class=&quot;btn-outline&quot; id=&quot;printBtn&quot;&gt;چاپ گزارش&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;printBtn&quot; title=&quot;در پنجره چاپ، گزینه ذخیره به‌صورت PDF را انتخاب کنید&quot;&gt;دانلود PDF&lt;/button&gt;
       &lt;label class=&quot;scale-label&quot;&gt;مقیاس چاپ:
         &lt;select id=&quot;printScaleSelect&quot;&gt;
           &lt;option value=&quot;100&quot;&gt;۱۰۰٪&lt;/option&gt;
@@ -423,15 +423,15 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
           &lt;option value=&quot;80&quot;&gt;۸۰٪&lt;/option&gt;
         &lt;/select&gt;
       &lt;/label&gt;
-      &lt;button class=&quot;btn-outline&quot; id=&quot;copySummaryBtn&quot;&gt;کپی خلاصه&lt;/button&gt;
-      &lt;button class=&quot;btn-outline&quot; id=&quot;exportJsonBtn&quot;&gt;پشتیبان‌گیری (JSON)&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;downloadJpegBtn&quot;&gt;دانلود JPEG&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;exportJsonBtn&quot;&gt;پشتیبانگیری (JSON)&lt;/button&gt;
       &lt;button class=&quot;btn-outline&quot; id=&quot;importJsonBtn&quot;&gt;بازیابی پشتیبان&lt;/button&gt;
       &lt;button class=&quot;btn-outline&quot; id=&quot;resetBtn&quot;&gt;پاک کردن فرم&lt;/button&gt;
       &lt;input type=&quot;file&quot; id=&quot;importFile&quot; accept=&quot;application/json,.json&quot; style=&quot;display:none; width:auto;&quot; /&gt;
     &lt;/div&gt;
 
-    &lt;div class=&quot;warn&quot; id=&quot;storageWarn&quot; hidden&gt;هشدار: ذخیره‌سازی مرورگر در دسترس نیست. اطلاعات با بستن یا رفرش صفحه از بین می‌رود. به‌طور مرتب «پشتیبان‌گیری (JSON)» بگیرید.&lt;/div&gt;
-    &lt;div class=&quot;warn danger&quot; id=&quot;invalidWarn&quot; hidden&gt;بعضی مقادیر نامعتبر هستند (کادر قرمز) و در محاسبات صفر حساب می‌شوند.&lt;/div&gt;
+    &lt;div class=&quot;warn&quot; id=&quot;storageWarn&quot; hidden&gt;هشدار: ذخیرهسازی مرورگر در دسترس نیست. اطلاعات با بستن یا رفرش صفحه از بین میرود. بهطور مرتب «پشتیبانگیری (JSON)» بگیرید.&lt;/div&gt;
+    &lt;div class=&quot;warn danger&quot; id=&quot;invalidWarn&quot; hidden&gt;بعضی مقادیر نامعتبر هستند (کادر قرمز) و در محاسبات صفر حساب میشوند.&lt;/div&gt;
 
     &lt;header class=&quot;form-head&quot;&gt;
       &lt;h1&gt;برنامه تولید&lt;/h1&gt;
@@ -624,11 +624,11 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
       bagCount: &quot;&quot;,
       notes: &quot;&quot;,
       items: [
-        { id: &quot;item-1&quot;, name: &quot;P کد ۲&quot;, phr: &quot;&quot;, price: &quot;&quot; },
-        { id: &quot;item-2&quot;, name: &quot;o کد ۱&quot;, phr: &quot;&quot;, price: &quot;&quot; },
-        { id: &quot;item-3&quot;, name: &quot;o کد ۳/۳&quot;, phr: &quot;&quot;, price: &quot;&quot; },
-        { id: &quot;item-4&quot;, name: &quot;o کد ۱۱&quot;, phr: &quot;&quot;, price: &quot;&quot; },
-        { id: &quot;item-5&quot;, name: &quot;کد ۶۹&quot;, phr: &quot;&quot;, price: &quot;&quot; }
+        { id: &quot;item-1&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-2&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-3&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-4&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-5&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; }
       ]
     };
 
@@ -654,7 +654,7 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
           notes: p.notes ?? &quot;&quot;,
           items: p.items.map((it) =&gt; ({
             id: it.id || (&quot;item-&quot; + Math.random().toString(36).slice(2, 8)),
-            name: (it.name === &quot;ماده جدید&quot; &amp;&amp; !it.phr &amp;&amp; !it.price) ? &quot;&quot; : (it.name ?? &quot;&quot;),
+            name: (!it.phr &amp;&amp; !it.price &amp;&amp; [&quot;ماده جدید&quot;, &quot;P کد ۲&quot;, &quot;o کد ۱&quot;, &quot;o کد ۳/۳&quot;, &quot;o کد ۱۱&quot;, &quot;کد ۶۹&quot;].includes(it.name)) ? &quot;&quot; : (it.name ?? &quot;&quot;),
             phr: it.phr ?? &quot;&quot;,
             price: it.price ?? &quot;&quot;
           }))
@@ -730,6 +730,32 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
       persist();
       renderPlanSelect();
     }
+
+    const SHARED_FIELDS_KEY = &quot;factory_shared_fields_v1&quot;;
+    const SHARED_FIELDS = [&quot;date&quot;, &quot;planNumber&quot;, &quot;productName&quot;, &quot;customerCode1&quot;, &quot;customerCode2&quot;];
+    function publishSharedField(key, value) {
+      try {
+        const shared = JSON.parse(localStorage.getItem(SHARED_FIELDS_KEY) || &quot;{}&quot;);
+        shared[key] = value || &quot;&quot;;
+        localStorage.setItem(SHARED_FIELDS_KEY, JSON.stringify(shared));
+      } catch (_) {}
+    }
+
+    function applySharedFields(value) {
+      if (!value) return;
+      SHARED_FIELDS.forEach((key) =&gt; {
+        if (typeof value[key] === &quot;string&quot;) state[key] = value[key];
+      });
+      store.plans[store.currentId] = state;
+      persist();
+      renderPlanSelect();
+      renderTable();
+    }
+
+    window.addEventListener(&quot;storage&quot;, (event) =&gt; {
+      if (event.key !== SHARED_FIELDS_KEY || !event.newValue) return;
+      try { applySharedFields(JSON.parse(localStorage.getItem(SHARED_FIELDS_KEY) || event.newValue)); } catch (_) {}
+    });
 
     function planLabel(p) {
       return `${p.planNumber || &quot;بدون شماره&quot;} | ${p.productName || &quot;بدون نام&quot;} | ${p.date || &quot;بدون تاریخ&quot;}`;
@@ -983,6 +1009,7 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
         state[key] = v;
         if (opts.numeric) el.classList.toggle(&quot;invalid&quot;, isInvalid(v));
         saveState();
+        if (SHARED_FIELDS.includes(key)) publishSharedField(key, v);
         if (opts.update) updateSummaryAndChart();
         else if (opts.numeric) document.getElementById(&quot;invalidWarn&quot;).hidden = document.querySelectorAll(&quot;input.invalid&quot;).length === 0;
       });
@@ -996,10 +1023,12 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
       dateEl.value = v;
       state.date = v;
       saveState();
+      publishSharedField(&quot;date&quot;, v);
     }
     dateEl.addEventListener(&quot;input&quot;, () =&gt; {
       state.date = applyFormat(dateEl, toPersianDigits);
       saveState();
+      publishSharedField(&quot;date&quot;, state.date);
     });
     dateEl.addEventListener(&quot;focus&quot;, () =&gt; dateEl.select());
     dateEl.addEventListener(&quot;blur&quot;, normalizeDateField);
@@ -1158,35 +1187,12 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
       e.target.value = &quot;&quot;;
     });
 
+    function downloadJpeg() {
+      try { parent.downloadFormAsJpeg(document, document.querySelector(&quot;.container&quot;), &quot;production-form.jpg&quot;); }
+      catch (_) { showToast(&quot;دانلود تصویر JPEG انجام نشد&quot;); }
+    }
+    document.getElementById(&quot;downloadJpegBtn&quot;).addEventListener(&quot;click&quot;, downloadJpeg);
     document.getElementById(&quot;printBtn&quot;).addEventListener(&quot;click&quot;, printReport);
-
-    document.getElementById(&quot;copySummaryBtn&quot;).addEventListener(&quot;click&quot;, async () =&gt; {
-      const { batchNum, totalConsumed, rows, diff } = computeMetrics();
-      const diffLabel = diff === null ? &quot;—&quot;
-        : diff &gt; 0 ? `+ ${fmt(diff, 2)} کیلوگرم (مازاد)`
-        : diff &lt; 0 ? `- ${fmt(Math.abs(diff), 2)} کیلوگرم (کسری)`
-        : &quot;۰ کیلوگرم&quot;;
-      const lines = [
-        `تاریخ: ${state.date || &quot;—&quot;} | شماره برنامه: ${state.planNumber || &quot;—&quot;} | نام / کد کالا: ${state.productName || &quot;—&quot;} | کد مشتری: ${state.customerCode1 || &quot;—&quot;} - ${state.customerCode2 || &quot;—&quot;}`,
-        `تعداد بچ: ${fmt(batchNum, 2)}`,
-        `جمع کل: ${fmt(totalConsumed, 2)} کیلوگرم`,
-        `برداشت خالص: ${state.netWithdrawal || &quot;—&quot;} کیلوگرم`,
-        `کسری / مازاد: ${diffLabel}`,
-        `مقدار ضایعات: ${state.wasteAmount || &quot;۰&quot;} کیلوگرم`,
-        `تعداد کیسه تولیدی: ${state.bagCount || &quot;۰&quot;}`,
-        `توضیحات: ${state.notes || &quot;—&quot;}`,
-        &quot;--- اجزای فرمول ---&quot;
-      ];
-      rows.forEach((it) =&gt; {
-        lines.push(`${it.name}: مقدار=${fmt(it.phr, 2)} کیلوگرم | مصرفی=${fmt(it.consumed, 2)} کیلوگرم | وزن=${fmt(it.weightPct, 2)}٪`);
-      });
-      try {
-        await navigator.clipboard.writeText(lines.join(&quot;\n&quot;));
-        showToast(&quot;خلاصه محاسبات در کلیپ‌بورد کپی شد&quot;);
-      } catch (_) {
-        showToast(&quot;امکان کپی خودکار وجود نداشت&quot;);
-      }
-    });
 
     const scaleSel = document.getElementById(&quot;printScaleSelect&quot;);
     try {
@@ -1198,6 +1204,7 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
     });
 
     showStorageWarn();
+    try { const shared = JSON.parse(localStorage.getItem(SHARED_FIELDS_KEY)); if (shared) applySharedFields(shared); } catch (_) {}
     renderTable();
   &lt;/script&gt;
 &lt;/body&gt;
@@ -1414,8 +1421,8 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
     th.col-batch { width: 130px; text-align: center; }
     th.col-cons { width: 165px; }
     th.col-price { width: 215px; }
-    th.col-pct { width: 125px; }
-    th.col-cpct { width: 135px; }
+    th.col-pct { width: 190px; }
+    th.col-cpct { width: 85px; }
     th.col-row { width: 65px; text-align: center; }
     td.row-num { text-align: center; }
     th.col-del { width: 60px; }
@@ -1558,8 +1565,8 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
       th.col-batch { width: 8% !important; }
       th.col-cons { width: 12% !important; }
       th.col-price { width: 16% !important; }
-      th.col-pct { width: 17% !important; }
-      th.col-cpct { width: 12% !important; }
+      th.col-pct { width: 22% !important; }
+      th.col-cpct { width: 8% !important; }
       .num-out { font-size: 16px !important; }
       td.row-num { font-size: 14px !important; }
 
@@ -1591,11 +1598,11 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
   &lt;div class=&quot;container&quot;&gt;
 
     &lt;div class=&quot;toolbar&quot;&gt;
-      &lt;select id=&quot;planSelect&quot; title=&quot;برنامه‌های ذخیره‌شده&quot;&gt;&lt;/select&gt;
+      &lt;select id=&quot;planSelect&quot; title=&quot;برنامههای ذخیرهشده&quot;&gt;&lt;/select&gt;
       &lt;button class=&quot;btn-outline&quot; id=&quot;newPlanBtn&quot;&gt;+ برنامه جدید&lt;/button&gt;
       &lt;button class=&quot;btn-outline&quot; id=&quot;deletePlanBtn&quot;&gt;حذف این برنامه&lt;/button&gt;
       &lt;button class=&quot;btn-primary&quot; id=&quot;addRowBtn&quot;&gt;+ افزودن ماده&lt;/button&gt;
-      &lt;button class=&quot;btn-outline&quot; id=&quot;printBtn&quot;&gt;چاپ گزارش&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;printBtn&quot; title=&quot;در پنجره چاپ، گزینه ذخیره به‌صورت PDF را انتخاب کنید&quot;&gt;دانلود PDF&lt;/button&gt;
       &lt;label class=&quot;scale-label&quot;&gt;مقیاس چاپ:
         &lt;select id=&quot;printScaleSelect&quot;&gt;
           &lt;option value=&quot;100&quot;&gt;۱۰۰٪&lt;/option&gt;
@@ -1605,15 +1612,15 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
           &lt;option value=&quot;80&quot;&gt;۸۰٪&lt;/option&gt;
         &lt;/select&gt;
       &lt;/label&gt;
-      &lt;button class=&quot;btn-outline&quot; id=&quot;copySummaryBtn&quot;&gt;کپی خلاصه&lt;/button&gt;
-      &lt;button class=&quot;btn-outline&quot; id=&quot;exportJsonBtn&quot;&gt;پشتیبان‌گیری (JSON)&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;downloadJpegBtn&quot;&gt;دانلود JPEG&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;exportJsonBtn&quot;&gt;پشتیبانگیری (JSON)&lt;/button&gt;
       &lt;button class=&quot;btn-outline&quot; id=&quot;importJsonBtn&quot;&gt;بازیابی پشتیبان&lt;/button&gt;
       &lt;button class=&quot;btn-outline&quot; id=&quot;resetBtn&quot;&gt;پاک کردن فرم&lt;/button&gt;
       &lt;input type=&quot;file&quot; id=&quot;importFile&quot; accept=&quot;application/json,.json&quot; style=&quot;display:none; width:auto;&quot; /&gt;
     &lt;/div&gt;
 
-    &lt;div class=&quot;warn&quot; id=&quot;storageWarn&quot; hidden&gt;هشدار: ذخیره‌سازی مرورگر در دسترس نیست. اطلاعات با بستن یا رفرش صفحه از بین می‌رود. به‌طور مرتب «پشتیبان‌گیری (JSON)» بگیرید.&lt;/div&gt;
-    &lt;div class=&quot;warn danger&quot; id=&quot;invalidWarn&quot; hidden&gt;بعضی مقادیر نامعتبر هستند (کادر قرمز) و در محاسبات صفر حساب می‌شوند.&lt;/div&gt;
+    &lt;div class=&quot;warn&quot; id=&quot;storageWarn&quot; hidden&gt;هشدار: ذخیرهسازی مرورگر در دسترس نیست. اطلاعات با بستن یا رفرش صفحه از بین میرود. بهطور مرتب «پشتیبانگیری (JSON)» بگیرید.&lt;/div&gt;
+    &lt;div class=&quot;warn danger&quot; id=&quot;invalidWarn&quot; hidden&gt;بعضی مقادیر نامعتبر هستند (کادر قرمز) و در محاسبات صفر حساب میشوند.&lt;/div&gt;
 
     &lt;header class=&quot;form-head&quot;&gt;
       &lt;h1&gt;قیمت گذاری&lt;/h1&gt;
@@ -1647,7 +1654,7 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
 
     &lt;div class=&quot;kpi-grid&quot;&gt;
       &lt;div class=&quot;kpi-card&quot;&gt;
-        &lt;div class=&quot;kpi-label&quot;&gt;درصد سود / افزایش روی تمام‌شده&lt;/div&gt;
+        &lt;div class=&quot;kpi-label&quot;&gt;درصد سود / افزایش روی تمامشده&lt;/div&gt;
         &lt;div class=&quot;kpi-sub-box&quot;&gt;
           &lt;div class=&quot;pct-input-wrap&quot;&gt;
             &lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; id=&quot;markupPctInput&quot; /&gt;
@@ -1657,7 +1664,7 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
       &lt;/div&gt;
 
       &lt;div class=&quot;kpi-card&quot;&gt;
-        &lt;div class=&quot;kpi-label&quot;&gt;قیمت تمام‌شده (هر کیلوگرم - ریال)&lt;/div&gt;
+        &lt;div class=&quot;kpi-label&quot;&gt;قیمت تمامشده (هر کیلوگرم - ریال)&lt;/div&gt;
         &lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;
           &lt;div class=&quot;kpi-sub-title&quot;&gt;محاسبه خودکار:&lt;/div&gt;
           &lt;div class=&quot;kpi-value&quot; id=&quot;autoFinalCostOut&quot;&gt;۰&lt;/div&gt;
@@ -1706,7 +1713,7 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
               &lt;th class=&quot;col-cons&quot;&gt;مواد مصرفی (کیلوگرم)&lt;/th&gt;
               &lt;th class=&quot;col-price&quot;&gt;قیمت هر کیلو (ریال)&lt;/th&gt;
               &lt;th class=&quot;col-pct&quot;&gt;جمع قیمت (ریال)&lt;/th&gt;
-              &lt;th class=&quot;col-cpct&quot;&gt;درصد هزینه‌ای&lt;/th&gt;
+              &lt;th class=&quot;col-cpct&quot;&gt;درصد هزینهای&lt;/th&gt;
               &lt;th class=&quot;col-del&quot;&gt;حذف&lt;/th&gt;
             &lt;/tr&gt;
           &lt;/thead&gt;
@@ -1839,11 +1846,11 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
       bagCount: &quot;&quot;,
       notes: &quot;&quot;,
       items: [
-        { id: &quot;item-1&quot;, name: &quot;P کد ۲&quot;, phr: &quot;&quot;, price: &quot;&quot; },
-        { id: &quot;item-2&quot;, name: &quot;o کد ۱&quot;, phr: &quot;&quot;, price: &quot;&quot; },
-        { id: &quot;item-3&quot;, name: &quot;o کد ۳/۳&quot;, phr: &quot;&quot;, price: &quot;&quot; },
-        { id: &quot;item-4&quot;, name: &quot;o کد ۱۱&quot;, phr: &quot;&quot;, price: &quot;&quot; },
-        { id: &quot;item-5&quot;, name: &quot;کد ۶۹&quot;, phr: &quot;&quot;, price: &quot;&quot; }
+        { id: &quot;item-1&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-2&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-3&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-4&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-5&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; }
       ]
     };
 
@@ -1869,7 +1876,7 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
           notes: p.notes ?? &quot;&quot;,
           items: p.items.map((it) =&gt; ({
             id: it.id || (&quot;item-&quot; + Math.random().toString(36).slice(2, 8)),
-            name: (it.name === &quot;ماده جدید&quot; &amp;&amp; !it.phr &amp;&amp; !it.price) ? &quot;&quot; : (it.name ?? &quot;&quot;),
+            name: (!it.phr &amp;&amp; !it.price &amp;&amp; [&quot;ماده جدید&quot;, &quot;P کد ۲&quot;, &quot;o کد ۱&quot;, &quot;o کد ۳/۳&quot;, &quot;o کد ۱۱&quot;, &quot;کد ۶۹&quot;].includes(it.name)) ? &quot;&quot; : (it.name ?? &quot;&quot;),
             phr: it.phr ?? &quot;&quot;,
             price: it.price ?? &quot;&quot;
           }))
@@ -1945,6 +1952,32 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
       persist();
       renderPlanSelect();
     }
+
+    const SHARED_FIELDS_KEY = &quot;factory_shared_fields_v1&quot;;
+    const SHARED_FIELDS = [&quot;date&quot;, &quot;planNumber&quot;, &quot;productName&quot;, &quot;customerCode1&quot;, &quot;customerCode2&quot;];
+    function publishSharedField(key, value) {
+      try {
+        const shared = JSON.parse(localStorage.getItem(SHARED_FIELDS_KEY) || &quot;{}&quot;);
+        shared[key] = value || &quot;&quot;;
+        localStorage.setItem(SHARED_FIELDS_KEY, JSON.stringify(shared));
+      } catch (_) {}
+    }
+
+    function applySharedFields(value) {
+      if (!value) return;
+      SHARED_FIELDS.forEach((key) =&gt; {
+        if (typeof value[key] === &quot;string&quot;) state[key] = value[key];
+      });
+      store.plans[store.currentId] = state;
+      persist();
+      renderPlanSelect();
+      renderTable();
+    }
+
+    window.addEventListener(&quot;storage&quot;, (event) =&gt; {
+      if (event.key !== SHARED_FIELDS_KEY || !event.newValue) return;
+      try { applySharedFields(JSON.parse(localStorage.getItem(SHARED_FIELDS_KEY) || event.newValue)); } catch (_) {}
+    });
 
     function planLabel(p) {
       return `${p.planNumber || &quot;بدون شماره&quot;} | ${p.productName || &quot;بدون نام&quot;} | ${p.date || &quot;بدون تاریخ&quot;}`;
@@ -2198,6 +2231,7 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
         state[key] = v;
         if (opts.numeric) el.classList.toggle(&quot;invalid&quot;, isInvalid(v));
         saveState();
+        if (SHARED_FIELDS.includes(key)) publishSharedField(key, v);
         if (opts.update) updateSummaryAndChart();
         else if (opts.numeric) document.getElementById(&quot;invalidWarn&quot;).hidden = document.querySelectorAll(&quot;input.invalid&quot;).length === 0;
       });
@@ -2211,10 +2245,12 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
       dateEl.value = v;
       state.date = v;
       saveState();
+      publishSharedField(&quot;date&quot;, v);
     }
     dateEl.addEventListener(&quot;input&quot;, () =&gt; {
       state.date = applyFormat(dateEl, toPersianDigits);
       saveState();
+      publishSharedField(&quot;date&quot;, state.date);
     });
     dateEl.addEventListener(&quot;focus&quot;, () =&gt; dateEl.select());
     dateEl.addEventListener(&quot;blur&quot;, normalizeDateField);
@@ -2376,29 +2412,11 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
 
     document.getElementById(&quot;printBtn&quot;).addEventListener(&quot;click&quot;, printReport);
 
-    document.getElementById(&quot;copySummaryBtn&quot;).addEventListener(&quot;click&quot;, async () =&gt; {
-      const { batchNum, totalConsumed, grandTotalPrice, autoFinalCost, pctNum, autoSalePrice, autoProfit, rows } = computeMetrics();
-      const lines = [
-        `تاریخ: ${state.date || &quot;—&quot;} | شماره برنامه: ${state.planNumber || &quot;—&quot;} | نام / کد کالا: ${state.productName || &quot;—&quot;} | کد مشتری: ${state.customerCode1 || &quot;—&quot;} - ${state.customerCode2 || &quot;—&quot;}`,
-        `تعداد بچ: ${fmt(batchNum, 2)}`,
-        `جمع کل: ${fmt(totalConsumed, 2)} کیلوگرم | جمع قیمت: ${fmt(grandTotalPrice, 0)} ریال`,
-        `قیمت تمام‌شده (خودکار / دستی): ${fmt(autoFinalCost, 0)} / ${state.manualFinalCost || &quot;—&quot;} ریال`,
-        `درصد سود: ${fmt(pctNum, 2)}٪`,
-        `قیمت فروش (خودکار / دستی): ${fmt(autoSalePrice, 0)} / ${state.manualSalePrice || &quot;—&quot;} ریال`,
-        `سود (خودکار / دستی): ${fmt(autoProfit, 0)} / ${state.manualProfit || &quot;—&quot;} ریال`,
-        `توضیحات: ${state.notes || &quot;—&quot;}`,
-        &quot;--- اجزای فرمول ---&quot;
-      ];
-      rows.forEach((it) =&gt; {
-        lines.push(`${it.name}: مقدار=${fmt(it.phr, 2)} کیلوگرم | مصرفی=${fmt(it.consumed, 2)} کیلوگرم | قیمت=${it.priceDisplay === &quot;&quot; ? &quot;—&quot; : it.priceDisplay} ریال | جمع قیمت=${fmt(it.totalPrice, 0)} ریال | سهم هزینه=${fmt(it.costPct, 2)}٪`);
-      });
-      try {
-        await navigator.clipboard.writeText(lines.join(&quot;\n&quot;));
-        showToast(&quot;خلاصه محاسبات در کلیپ‌بورد کپی شد&quot;);
-      } catch (_) {
-        showToast(&quot;امکان کپی خودکار وجود نداشت&quot;);
-      }
-    });
+    function downloadJpeg() {
+      try { parent.downloadFormAsJpeg(document, document.querySelector(&quot;.container&quot;), &quot;pricing-form.jpg&quot;); }
+      catch (_) { showToast(&quot;دانلود تصویر JPEG انجام نشد&quot;); }
+    }
+    document.getElementById(&quot;downloadJpegBtn&quot;).addEventListener(&quot;click&quot;, downloadJpeg);
 
     const scaleSel = document.getElementById(&quot;printScaleSelect&quot;);
     try {
@@ -2410,12 +2428,13 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
     });
 
     showStorageWarn();
+    try { const shared = JSON.parse(localStorage.getItem(SHARED_FIELDS_KEY)); if (shared) applySharedFields(shared); } catch (_) {}
     renderTable();
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 "></iframe></div><div class="tp" id="p-sales"><iframe srcdoc="&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;/&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;/&gt;&lt;title&gt;اطلاعات جامع فروش&lt;/title&gt;&lt;style&gt;
+&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;/&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;/&gt;&lt;title&gt;اطلاعات فروش&lt;/title&gt;&lt;style&gt;
     :root {
       --bg: #f4f6fb;
       --card: #ffffff;
@@ -2765,8 +2784,8 @@ th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right;vertical-align:t
       th.col-batch { width: 8% !important; }
       th.col-cons { width: 12% !important; }
       th.col-price { width: 16% !important; }
-      th.col-pct { width: 17% !important; }
-      th.col-cpct { width: 12% !important; }
+      th.col-pct { width: 22% !important; }
+      th.col-cpct { width: 8% !important; }
       .num-out { font-size: 16px !important; }
       td.row-num { font-size: 14px !important; }
 
@@ -2800,42 +2819,41 @@ select.fld{width:100%;min-width:260px;padding:9px 11px;border:1px solid var(--bo
 select.fld{font-size:13px!important;border:none!important;padding:0 3px!important;-webkit-appearance:none;appearance:none;background:transparent!important;min-width:0!important}}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;container&quot;&gt;
 &lt;div class=&quot;toolbar&quot;&gt;
-&lt;select id=&quot;planSelect&quot; title=&quot;ردیف‌های فروش&quot;&gt;&lt;/select&gt;
+&lt;select id=&quot;planSelect&quot; title=&quot;ردیفهای فروش&quot;&gt;&lt;/select&gt;
 &lt;button class=&quot;btn-outline&quot; id=&quot;newBtn&quot;&gt;+ فروش جدید&lt;/button&gt;
 &lt;button class=&quot;btn-outline&quot; id=&quot;delBtn&quot;&gt;حذف این ردیف&lt;/button&gt;
-&lt;button class=&quot;btn-outline&quot; id=&quot;printBtn&quot;&gt;چاپ گزارش&lt;/button&gt;
+&lt;button class=&quot;btn-outline&quot; id=&quot;printBtn&quot; title=&quot;در پنجره چاپ، گزینه ذخیره به‌صورت PDF را انتخاب کنید&quot;&gt;دانلود PDF&lt;/button&gt;
 &lt;label class=&quot;scale-label&quot;&gt;مقیاس چاپ: &lt;select id=&quot;printScaleSelect&quot;&gt;&lt;option value=&quot;100&quot;&gt;۱۰۰٪&lt;/option&gt;&lt;option value=&quot;95&quot; selected&gt;۹۵٪&lt;/option&gt;&lt;option value=&quot;90&quot;&gt;۹۰٪&lt;/option&gt;&lt;option value=&quot;85&quot;&gt;۸۵٪&lt;/option&gt;&lt;option value=&quot;80&quot;&gt;۸۰٪&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;button class=&quot;btn-outline&quot; id=&quot;copyBtn&quot;&gt;کپی خلاصه&lt;/button&gt;
-&lt;button class=&quot;btn-outline&quot; id=&quot;exportBtn&quot;&gt;پشتیبان‌گیری (JSON)&lt;/button&gt;
+&lt;button class=&quot;btn-outline&quot; id=&quot;downloadJpegBtn&quot;&gt;دانلود JPEG&lt;/button&gt;
+&lt;button class=&quot;btn-outline&quot; id=&quot;exportBtn&quot;&gt;پشتیبانگیری (JSON)&lt;/button&gt;
 &lt;button class=&quot;btn-outline&quot; id=&quot;importBtn&quot;&gt;بازیابی پشتیبان&lt;/button&gt;
 &lt;button class=&quot;btn-outline&quot; id=&quot;resetBtn&quot;&gt;پاک کردن فرم&lt;/button&gt;
 &lt;input type=&quot;file&quot; id=&quot;importFile&quot; accept=&quot;application/json,.json&quot; style=&quot;display:none;width:auto&quot;/&gt;
 &lt;/div&gt;
-&lt;div class=&quot;warn&quot; id=&quot;storageWarn&quot; hidden&gt;هشدار: ذخیره‌سازی مرورگر در دسترس نیست. اطلاعات با بستن یا رفرش صفحه از بین می‌رود. به‌طور مرتب «پشتیبان‌گیری (JSON)» بگیرید.&lt;/div&gt;
-&lt;div class=&quot;warn danger&quot; id=&quot;invalidWarn&quot; hidden&gt;بعضی مقادیر نامعتبر هستند (کادر قرمز) و در محاسبات صفر یا خالی حساب می‌شوند.&lt;/div&gt;
-&lt;header class=&quot;form-head&quot;&gt;&lt;h1&gt;اطلاعات جامع فروش&lt;/h1&gt;
-&lt;div class=&quot;product-wrap&quot;&gt;&lt;label for=&quot;productNameInput&quot;&gt;کد / نام کالا&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;productNameInput&quot;/&gt;&lt;/div&gt;&lt;/header&gt;
+&lt;div class=&quot;warn&quot; id=&quot;storageWarn&quot; hidden&gt;هشدار: ذخیرهسازی مرورگر در دسترس نیست. اطلاعات با بستن یا رفرش صفحه از بین میرود. بهطور مرتب «پشتیبانگیری (JSON)» بگیرید.&lt;/div&gt;
+&lt;div class=&quot;warn danger&quot; id=&quot;invalidWarn&quot; hidden&gt;بعضی مقادیر نامعتبر هستند (کادر قرمز) و در محاسبات صفر یا خالی حساب میشوند.&lt;/div&gt;
+&lt;header class=&quot;form-head&quot;&gt;&lt;h1&gt;اطلاعات فروش&lt;/h1&gt;
+&lt;div class=&quot;product-wrap&quot;&gt;&lt;label for=&quot;productNameInput&quot;&gt;Product code / name&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;productNameInput&quot; dir=&quot;ltr&quot; lang=&quot;en&quot; style=&quot;text-align:left&quot;/&gt;&lt;/div&gt;&lt;/header&gt;
 &lt;div class=&quot;top-meta-bar&quot;&gt;
 &lt;div class=&quot;meta-group stack&quot;&gt;
 &lt;div class=&quot;meta-field&quot;&gt;&lt;label for=&quot;dateInput&quot;&gt;تاریخ&lt;/label&gt;&lt;input type=&quot;text&quot; id=&quot;dateInput&quot; maxlength=&quot;12&quot;/&gt;&lt;/div&gt;
-&lt;div class=&quot;meta-field&quot;&gt;&lt;label for=&quot;pricingSelect&quot;&gt;برنامه قیمت‌گذاری (منبع محاسبه خودکار)&lt;/label&gt;&lt;select id=&quot;pricingSelect&quot; class=&quot;fld&quot;&gt;&lt;/select&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;meta-group&quot;&gt;&lt;div class=&quot;meta-field&quot;&gt;&lt;label&gt;کد مشتری&lt;/label&gt;&lt;div class=&quot;code-pair&quot;&gt;&lt;input type=&quot;text&quot; id=&quot;customerCode1Input&quot;/&gt;&lt;input type=&quot;text&quot; id=&quot;customerCode2Input&quot;/&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;kpi-grid g2&quot;&gt;&lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;وزن برداشت (کیلوگرم)&lt;/div&gt;&lt;div class=&quot;kpi-sub-box&quot;&gt;&lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; id=&quot;withdrawInput&quot; class=&quot;manual-input&quot;/&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;وزن تحویل (کیلوگرم)&lt;/div&gt;&lt;div class=&quot;kpi-sub-box&quot;&gt;&lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; id=&quot;deliverInput&quot; class=&quot;manual-input&quot;/&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;kpi-grid g3&quot;&gt;
-&lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;قیمت تمام‌شده (هر کیلوگرم - ریال)&lt;/div&gt;
-&lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;محاسبه خودکار (از برنامه قیمت‌گذاری):&lt;/div&gt;&lt;div class=&quot;kpi-value &quot; id=&quot;aCost&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;قیمت تمامشده (هر کیلوگرم - ریال)&lt;/div&gt;
+&lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;محاسبه خودکار (از برنامه قیمتگذاری):&lt;/div&gt;&lt;div class=&quot;kpi-value &quot; id=&quot;aCost&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;kpi-sub-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;ثبت دستی (مستقل):&lt;/div&gt;&lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; id=&quot;manualCostInput&quot; class=&quot;manual-input&quot; style=&quot;color:var(--primary)&quot;/&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;قیمت فروش (هر کیلوگرم - ریال)&lt;/div&gt;
-&lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;محاسبه خودکار (از برنامه قیمت‌گذاری):&lt;/div&gt;&lt;div class=&quot;kpi-value sale-price&quot; id=&quot;aSale&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;محاسبه خودکار (از برنامه قیمتگذاری):&lt;/div&gt;&lt;div class=&quot;kpi-value sale-price&quot; id=&quot;aSale&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;kpi-sub-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;ثبت دستی (مستقل):&lt;/div&gt;&lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; id=&quot;manualSaleInput&quot; class=&quot;manual-input&quot; style=&quot;color:var(--sale-color)&quot;/&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;سود (هر کیلوگرم - ریال)&lt;/div&gt;
-&lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;محاسبه خودکار (از برنامه قیمت‌گذاری):&lt;/div&gt;&lt;div class=&quot;kpi-value profit-positive&quot; id=&quot;aProfit&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;محاسبه خودکار (از برنامه قیمتگذاری):&lt;/div&gt;&lt;div class=&quot;kpi-value profit-positive&quot; id=&quot;aProfit&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;kpi-sub-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;ثبت دستی (مستقل):&lt;/div&gt;&lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; id=&quot;manualProfitInput&quot; class=&quot;manual-input&quot; style=&quot;color:var(--success)&quot;/&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;kpi-grid g3&quot;&gt;
-&lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;جمع کل تمام‌شده (وزن تحویل × تمام‌شده هر کیلو)&lt;/div&gt;
+&lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;جمع کل تمامشده (وزن تحویل × تمامشده هر کیلو)&lt;/div&gt;
 &lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;بر اساس مقدار خودکار:&lt;/div&gt;&lt;div class=&quot;kpi-value &quot; id=&quot;aTC&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;kpi-sub-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;بر اساس ثبت دستی:&lt;/div&gt;&lt;div class=&quot;kpi-value &quot; id=&quot;mTC&quot;&gt;—&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;جمع کل فروش (وزن تحویل × فروش هر کیلو)&lt;/div&gt;
@@ -2850,6 +2868,7 @@ select.fld{font-size:13px!important;border:none!important;padding:0 3px!importan
 &lt;/div&gt;
 &lt;div class=&quot;toast&quot; id=&quot;toast&quot;&gt;&lt;/div&gt;&lt;script&gt;
 const KEY=&quot;sales_records_v1&quot;;
+const PERSIAN_DIGITS=[&quot;۰&quot;,&quot;۱&quot;,&quot;۲&quot;,&quot;۳&quot;,&quot;۴&quot;,&quot;۵&quot;,&quot;۶&quot;,&quot;۷&quot;,&quot;۸&quot;,&quot;۹&quot;];
 function toPersianDigits(str) {
       return String(str ?? &quot;&quot;).replace(/\d/g, (d) =&gt; PERSIAN_DIGITS[Number(d)]);
     }
@@ -2986,27 +3005,30 @@ function loadStore(){if(storageOK){try{const s=sanitize(JSON.parse(localStorage.
 let store=loadStore(),state=store.records[store.currentId];
 function persist(){if(!storageOK){$(&quot;storageWarn&quot;).hidden=false;return}try{localStorage.setItem(KEY,JSON.stringify(store))}catch(_){storageOK=false;$(&quot;storageWarn&quot;).hidden=false}}
 function save(){store.records[store.currentId]=state;persist();renderSelect()}
+const SHARED_FIELDS_KEY=&quot;factory_shared_fields_v1&quot;;
+const SHARED_STATE_KEYS={product:&quot;productName&quot;,customerCode1:&quot;customerCode1&quot;,customerCode2:&quot;customerCode2&quot;};
+function publishSharedField(key,value){try{const shared=JSON.parse(localStorage.getItem(SHARED_FIELDS_KEY)||&quot;{}&quot;);shared[key]=value||&quot;&quot;;localStorage.setItem(SHARED_FIELDS_KEY,JSON.stringify(shared))}catch(_){}}
+function applySharedFields(value){if(!value)return;if(typeof value.date===&quot;string&quot;)state.date=value.date;if(typeof value.productName===&quot;string&quot;)state.product=value.productName;if(typeof value.customerCode1===&quot;string&quot;)state.customerCode1=value.customerCode1;if(typeof value.customerCode2===&quot;string&quot;)state.customerCode2=value.customerCode2;store.records[store.currentId]=state;persist();render()}
+window.addEventListener(&quot;storage&quot;,event=&gt;{if(event.key!==SHARED_FIELDS_KEY||!event.newValue)return;try{applySharedFields(JSON.parse(localStorage.getItem(SHARED_FIELDS_KEY)||event.newValue))}catch(_){}});
 function renderSelect(){const sel=$(&quot;planSelect&quot;);sel.innerHTML=&quot;&quot;;Object.keys(store.records).forEach(id=&gt;{const r=store.records[id],o=document.createElement(&quot;option&quot;);o.value=id;o.textContent=`${r.date||&quot;بدون تاریخ&quot;} | ${r.product||&quot;بدون کالا&quot;} | ${r.customerCode1||&quot;—&quot;}`;if(id===store.currentId)o.selected=true;sel.appendChild(o)})}
-function renderPricing(){const pl=readPricing(),sel=$(&quot;pricingSelect&quot;);sel.innerHTML=&#x27;&lt;option value=&quot;&quot;&gt;— بدون اتصال (فقط ثبت دستی) —&lt;/option&gt;&#x27;;Object.keys(pl).forEach(id=&gt;{const o=document.createElement(&quot;option&quot;);o.value=id;o.textContent=`${pl[id].planNumber||&quot;بدون شماره&quot;} | ${pl[id].productName||&quot;بدون نام&quot;} | ${pl[id].date||&quot;بدون تاریخ&quot;}`;sel.appendChild(o)});sel.value=pl[state.pricingRef]?state.pricingRef:&quot;&quot;}
 const MAP={productNameInput:[&quot;product&quot;,v=&gt;v],dateInput:null,customerCode1Input:[&quot;customerCode1&quot;,toPersianDigits],customerCode2Input:[&quot;customerCode2&quot;,toPersianDigits],notesInput:[&quot;notes&quot;,toPersianDigits],
 withdrawInput:[&quot;withdrawW&quot;,v=&gt;formatDecimalPersian(v),1],deliverInput:[&quot;deliveredW&quot;,v=&gt;formatDecimalPersian(v),1],manualCostInput:[&quot;manualCost&quot;,v=&gt;formatPriceInput(v),1],manualSaleInput:[&quot;manualSale&quot;,v=&gt;formatPriceInput(v),1],manualProfitInput:[&quot;manualProfit&quot;,v=&gt;formatPriceInput(v,true),1]};
 function render(){const sv=(id,v)=&gt;{const e=$(id);if(document.activeElement!==e)e.value=v};
 sv(&quot;productNameInput&quot;,state.product);sv(&quot;dateInput&quot;,toPersianDigits(state.date));
 [&quot;customerCode1&quot;,&quot;customerCode2&quot;,&quot;notes&quot;].forEach(k=&gt;sv(k+&quot;Input&quot;,toPersianDigits(state[k])));
 [[&quot;withdrawInput&quot;,&quot;withdrawW&quot;],[&quot;deliverInput&quot;,&quot;deliveredW&quot;],[&quot;manualCostInput&quot;,&quot;manualCost&quot;],[&quot;manualSaleInput&quot;,&quot;manualSale&quot;],[&quot;manualProfitInput&quot;,&quot;manualProfit&quot;]].forEach(([i,k])=&gt;{sv(i,toPersianDigits(state[k]));$(i).classList.toggle(&quot;invalid&quot;,isInvalid($(i).value))});
-renderSelect();renderPricing();update()}
+renderSelect();update()}
 function setOut(id,v,d,signed){const e=$(id);e.textContent=F(v,d);if(signed){e.classList.toggle(&quot;profit-negative&quot;,v!==null&amp;&amp;v&lt;0);e.classList.toggle(&quot;profit-positive&quot;,!(v!==null&amp;&amp;v&lt;0))}}
 function update(){const c=salesCalc(state,readPricing());
 setOut(&quot;aCost&quot;,c.aCost);setOut(&quot;aSale&quot;,c.aSale);setOut(&quot;aProfit&quot;,c.aProfit,0,1);
 setOut(&quot;aTC&quot;,c.aTC);setOut(&quot;aTS&quot;,c.aTS);setOut(&quot;aTP&quot;,c.aTP,0,1);setOut(&quot;mTC&quot;,c.mTC);setOut(&quot;mTS&quot;,c.mTS);setOut(&quot;mTP&quot;,c.mTP,0,1);
 $(&quot;invalidWarn&quot;).hidden=!document.querySelector(&quot;input.invalid&quot;);return c}
-Object.keys(MAP).forEach(id=&gt;{const m=MAP[id];if(!m)return;const el=$(id);el.addEventListener(&quot;input&quot;,()=&gt;{state[m[0]]=applyFormat(el,m[1]);if(m[2])el.classList.toggle(&quot;invalid&quot;,isInvalid(state[m[0]]));save();update()})});
+Object.keys(MAP).forEach(id=&gt;{const m=MAP[id];if(!m)return;const el=$(id);el.addEventListener(&quot;input&quot;,()=&gt;{state[m[0]]=applyFormat(el,m[1]);if(m[2])el.classList.toggle(&quot;invalid&quot;,isInvalid(state[m[0]]));save();const sharedKey=SHARED_STATE_KEYS[m[0]];if(sharedKey)publishSharedField(sharedKey,state[m[0]]);update()})});
 const dateEl=$(&quot;dateInput&quot;);
-function normDate(){const v=normalizeDate(dateEl.value);dateEl.value=v;state.date=v;save()}
-dateEl.addEventListener(&quot;input&quot;,()=&gt;{state.date=applyFormat(dateEl,toPersianDigits);save()});
+function normDate(){const v=normalizeDate(dateEl.value);dateEl.value=v;state.date=v;save();publishSharedField(&quot;date&quot;,v)}
+dateEl.addEventListener(&quot;input&quot;,()=&gt;{state.date=applyFormat(dateEl,toPersianDigits);save();publishSharedField(&quot;date&quot;,state.date)});
 dateEl.addEventListener(&quot;focus&quot;,()=&gt;dateEl.select());dateEl.addEventListener(&quot;blur&quot;,normDate);dateEl.addEventListener(&quot;keydown&quot;,e=&gt;{if(e.key===&quot;Enter&quot;)dateEl.blur()});
-$(&quot;productNameInput&quot;).addEventListener(&quot;blur&quot;,()=&gt;{if(state.pricingRef||!state.product.trim())return;const pl=readPricing(),id=Object.keys(pl).find(k=&gt;(pl[k].productName||&quot;&quot;).trim()===state.product.trim());if(id){state.pricingRef=id;save();renderPricing();update();showToast(&quot;برنامه قیمت‌گذاری هم‌نام به‌طور خودکار متصل شد&quot;)}});
-$(&quot;pricingSelect&quot;).addEventListener(&quot;change&quot;,e=&gt;{state.pricingRef=e.target.value;save();update()});
+$(&quot;productNameInput&quot;).addEventListener(&quot;blur&quot;,()=&gt;{if(state.pricingRef||!state.product.trim())return;const pl=readPricing(),id=Object.keys(pl).find(k=&gt;(pl[k].productName||&quot;&quot;).trim()===state.product.trim());if(id){state.pricingRef=id;save();update();showToast(&quot;قیمتگذاری هم‌نام به‌صورت خودکار متصل شد&quot;)}});
 $(&quot;planSelect&quot;).addEventListener(&quot;change&quot;,e=&gt;{if(!store.records[e.target.value])return;store.currentId=e.target.value;state=store.records[store.currentId];persist();render()});
 $(&quot;newBtn&quot;).addEventListener(&quot;click&quot;,()=&gt;{const id=newId();state=blank();store.records[id]=state;store.currentId=id;persist();render();showToast(&quot;ردیف فروش جدید ایجاد شد&quot;)});
 $(&quot;delBtn&quot;).addEventListener(&quot;click&quot;,()=&gt;{if(!confirm(&quot;این ردیف فروش برای همیشه حذف شود؟&quot;))return;delete store.records[store.currentId];let ids=Object.keys(store.records);if(!ids.length){const id=newId();store.records[id]=blank();ids=[id]}store.currentId=ids[0];state=store.records[ids[0]];persist();render();showToast(&quot;ردیف حذف شد&quot;)});
@@ -3014,25 +3036,28 @@ $(&quot;resetBtn&quot;).addEventListener(&quot;click&quot;,()=&gt;{if(!confirm(&
 $(&quot;exportBtn&quot;).addEventListener(&quot;click&quot;,()=&gt;{const a=document.createElement(&quot;a&quot;);a.href=URL.createObjectURL(new Blob([JSON.stringify(store)],{type:&quot;application/json&quot;}));a.download=&quot;sales-backup.json&quot;;document.body.appendChild(a);a.click();a.remove();showToast(&quot;فایل پشتیبان دانلود شد&quot;)});
 $(&quot;importBtn&quot;).addEventListener(&quot;click&quot;,()=&gt;$(&quot;importFile&quot;).click());
 $(&quot;importFile&quot;).addEventListener(&quot;change&quot;,e=&gt;{const f=e.target.files&amp;&amp;e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=&gt;{try{const st=sanitize(JSON.parse(r.result));if(!st)throw 0;let first=null;Object.keys(st.records).forEach(k=&gt;{const id=newId();store.records[id]=st.records[k];first=first||id});store.currentId=first;state=store.records[first];persist();render();showToast(&quot;پشتیبان بازیابی شد&quot;)}catch(_){showToast(&quot;فایل پشتیبان معتبر نیست&quot;)}};r.readAsText(f);e.target.value=&quot;&quot;});
-$(&quot;copyBtn&quot;).addEventListener(&quot;click&quot;,async()=&gt;{const c=salesCalc(state,readPricing());const t=[`تاریخ: ${state.date||&quot;—&quot;} | کالا: ${state.product||&quot;—&quot;} | کد مشتری: ${state.customerCode1||&quot;—&quot;} - ${state.customerCode2||&quot;—&quot;}`,`وزن برداشت: ${state.withdrawW||&quot;—&quot;} | وزن تحویل: ${state.deliveredW||&quot;—&quot;} کیلوگرم`,`تمام‌شده هر کیلو (خودکار / دستی): ${F(c.aCost)} / ${F(c.mCost)}`,`فروش هر کیلو (خودکار / دستی): ${F(c.aSale)} / ${F(c.mSale)}`,`سود هر کیلو (خودکار / دستی): ${F(c.aProfit)} / ${F(c.mProfit)}`,`جمع تمام‌شده (خودکار / دستی): ${F(c.aTC)} / ${F(c.mTC)}`,`جمع فروش (خودکار / دستی): ${F(c.aTS)} / ${F(c.mTS)}`,`سود کل (خودکار / دستی): ${F(c.aTP)} / ${F(c.mTP)}`,`توضیحات: ${state.notes||&quot;—&quot;}`];try{await navigator.clipboard.writeText(t.join(&quot;\n&quot;));showToast(&quot;خلاصه کپی شد&quot;)}catch(_){showToast(&quot;امکان کپی خودکار وجود نداشت&quot;)}});
+function downloadJpeg(){try{parent.downloadFormAsJpeg(document,document.querySelector(&quot;.container&quot;),&quot;sales-form.jpg&quot;)}catch(_){showToast(&quot;دانلود تصویر JPEG انجام نشد&quot;)}}
+$(&quot;downloadJpegBtn&quot;).addEventListener(&quot;click&quot;,downloadJpeg);
 $(&quot;printBtn&quot;).addEventListener(&quot;click&quot;,()=&gt;{$(&quot;printMeta&quot;).textContent=&quot;تاریخ تهیه گزارش: &quot;+new Date().toLocaleString(&quot;fa-IR&quot;);window.print()});
 window.addEventListener(&quot;beforeprint&quot;,()=&gt;{normDate();const z=Number($(&quot;printScaleSelect&quot;).value)/100||1;document.querySelector(&quot;.container&quot;).style.zoom=z;const ta=$(&quot;notesInput&quot;);ta.style.height=&quot;auto&quot;;ta.style.height=ta.scrollHeight+&quot;px&quot;});
 window.addEventListener(&quot;afterprint&quot;,()=&gt;{document.querySelector(&quot;.container&quot;).style.zoom=&quot;&quot;;$(&quot;notesInput&quot;).style.height=&quot;&quot;});
 const ss=$(&quot;printScaleSelect&quot;);try{const v=localStorage.getItem(&quot;sales_print_scale&quot;);if(v&amp;&amp;[...ss.options].some(o=&gt;o.value===v))ss.value=v}catch(_){}
 ss.addEventListener(&quot;change&quot;,()=&gt;{try{localStorage.setItem(&quot;sales_print_scale&quot;,ss.value)}catch(_){}});
-window.addEventListener(&quot;message&quot;,e=&gt;{if(e.data===&quot;refresh&quot;){renderPricing();update()}});
-window.addEventListener(&quot;focus&quot;,()=&gt;{renderPricing();update()});
+window.addEventListener(&quot;message&quot;,e=&gt;{if(e.data===&quot;refresh&quot;)update()});
+window.addEventListener(&quot;focus&quot;,update);
+try{const shared=JSON.parse(localStorage.getItem(SHARED_FIELDS_KEY));if(shared)applySharedFields(shared)}catch(_){}
 $(&quot;storageWarn&quot;).hidden=storageOK;render();
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div>
 <div class="tp" id="p-report"><div class="wrap">
-<h1>گزارش‌گیری</h1>
-<div class="bar"><input id="q" placeholder="جستجو در فروش: تاریخ، کالا یا کد مشتری"/><button id="csvBtn">خروجی CSV فروش</button><button id="rPrint">چاپ گزارش</button></div>
+<h1>گزارشگیری</h1>
+<div class="bar"><input id="q" placeholder="جستجو در فروش: تاریخ، کالا یا کد مشتری"/><label class="date-range">از تاریخ<input id="fromDate" type="text" maxlength="12" placeholder="۱۴۰۵/۱/۱"/></label><label class="date-range">تا تاریخ<input id="toDate" type="text" maxlength="12" placeholder="۱۴۰۵/۱۲/۲۹"/></label><button id="csvBtn">دریافت فایل فروش (CSV)</button><button id="rPrint">چاپ گزارش</button></div>
 <div class="kpis" id="kpis"></div>
-<h2>گزارش فروش</h2><div class="tw"><table><thead><tr><th>ردیف</th><th>تاریخ</th><th>کالا</th><th>کد مشتری</th><th>وزن برداشت</th><th>وزن تحویل</th><th>تمام‌شده هر کیلو</th><th>فروش هر کیلو</th><th>سود هر کیلو</th><th>جمع تمام‌شده</th><th>جمع فروش</th><th>سود کل</th></tr></thead><tbody id="salesBody"></tbody></table></div>
-<h2>گزارش قیمت‌گذاری</h2><div class="tw"><table><thead><tr><th>شماره برنامه</th><th>تاریخ</th><th>کالا</th><th>تمام‌شده هر کیلو</th><th>فروش هر کیلو</th><th>سود هر کیلو</th></tr></thead><tbody id="priceBody"></tbody></table></div>
+<h2>گزارش فروش</h2><div class="tw"><table><thead><tr><th>ردیف</th><th>تاریخ</th><th>کالا</th><th>کد مشتری</th><th>وزن برداشت</th><th>وزن تحویل</th><th>تمامشده هر کیلو</th><th>فروش هر کیلو</th><th>سود هر کیلو</th><th>جمع تمامشده</th><th>جمع فروش</th><th>سود کل</th></tr></thead><tbody id="salesBody"></tbody></table></div>
+<h2>گزارش قیمتگذاری</h2><div class="tw"><table><thead><tr><th>شماره برنامه</th><th>تاریخ</th><th>کالا</th><th>تمامشده هر کیلو</th><th>فروش هر کیلو</th><th>سود هر کیلو</th></tr></thead><tbody id="priceBody"></tbody></table></div>
 <h2>گزارش تولید</h2><div class="tw"><table><thead><tr><th>شماره برنامه</th><th>تاریخ</th><th>کالا</th><th>تعداد بچ</th><th>جمع مصرفی (کیلوگرم)</th><th>برداشت خالص</th><th>کسری / مازاد</th><th>ضایعات</th><th>تعداد کیسه</th></tr></thead><tbody id="prodBody"></tbody></table></div>
 </div></div>
 <script>
+const PERSIAN_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
 function toPersianDigits(str) {
       return String(str ?? "").replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)]);
     }
@@ -3161,6 +3186,36 @@ return{w,aCost,aSale,aProfit,mCost,mSale,mProfit,aTC:t(aCost),aTS:t(aSale),aTP:t
 const F=(x,d=0)=>(x===null||x===undefined)?"—":fmt(x,d);
 function readPricing(){try{const s=JSON.parse(localStorage.getItem("pricing_plans_v1"));return s&&s.plans?s.plans:{}}catch(_){return {}}}
 
+function downloadFormAsJpeg(doc,root,filename){
+const box=root.getBoundingClientRect(),width=Math.ceil(Math.max(box.width,root.scrollWidth)),height=Math.ceil(Math.max(box.height,root.scrollHeight));
+const scale=Math.min(2,12000/width,12000/height,Math.sqrt(40000000/(width*height)));
+const canvas=document.createElement("canvas");canvas.width=Math.ceil(width*scale);canvas.height=Math.ceil(height*scale);
+const ctx=canvas.getContext("2d");ctx.scale(scale,scale);ctx.fillStyle="#fff";ctx.fillRect(0,0,width,height);
+const view=doc.defaultView,excluded=".toolbar,.warn,.toast,.print-meta,[hidden]";
+const elements=[root,...root.querySelectorAll("*")];
+for(const el of elements){
+if(el.closest(excluded))continue;
+const rect=el.getBoundingClientRect(),x=rect.left-box.left,y=rect.top-box.top,style=view.getComputedStyle(el);
+if(style.display==="none"||style.visibility==="hidden"||rect.width===0||rect.height===0)continue;
+if(style.backgroundColor!=="rgba(0, 0, 0, 0)"&&style.backgroundColor!=="transparent"){ctx.fillStyle=style.backgroundColor;ctx.fillRect(x,y,rect.width,rect.height)}
+const border=Math.max(parseFloat(style.borderTopWidth)||0,parseFloat(style.borderRightWidth)||0,parseFloat(style.borderBottomWidth)||0,parseFloat(style.borderLeftWidth)||0);
+if(border>0){ctx.strokeStyle=style.borderTopColor;ctx.lineWidth=border;ctx.strokeRect(x+border/2,y+border/2,rect.width-border,rect.height-border)}
+if(el.matches("input,textarea,select")){
+const value=el.matches("select")?el.selectedOptions[0]?.textContent||"":el.value;
+if(value){ctx.font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;ctx.fillStyle=style.color;ctx.direction=style.direction;ctx.textAlign=style.textAlign==="center"?"center":style.direction==="rtl"?"right":"left";const px=parseFloat(style.paddingLeft)||4,py=parseFloat(style.paddingTop)||0,tx=ctx.textAlign==="right"?x+rect.width-px:ctx.textAlign==="center"?x+rect.width/2:x+px;value.split("\n").forEach((line,i)=>ctx.fillText(line,tx,y+py+parseFloat(style.fontSize)*(i+0.9),Math.max(1,rect.width-px*2)))}
+}
+}
+const walker=doc.createTreeWalker(root,view.NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){
+const node=walker.currentNode,text=node.nodeValue;if(!text.trim()||node.parentElement.closest(excluded))continue;
+const style=view.getComputedStyle(node.parentElement);if(style.display==="none"||style.visibility==="hidden")continue;
+const range=doc.createRange(),lines=new Map();let offset=0;
+for(const char of text){range.setStart(node,offset);range.setEnd(node,offset+char.length);offset+=char.length;const rect=range.getBoundingClientRect();if(!rect.width&&!rect.height)continue;const key=Math.round(rect.top);if(!lines.has(key))lines.set(key,{text:"",left:rect.left-box.left,right:rect.right-box.left,bottom:rect.bottom-box.top});const line=lines.get(key);line.text+=char;line.left=Math.min(line.left,rect.left-box.left);line.right=Math.max(line.right,rect.right-box.left);line.bottom=Math.max(line.bottom,rect.bottom-box.top)}
+ctx.font=`${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;ctx.fillStyle=style.color;ctx.direction=style.direction;ctx.textAlign=style.textAlign==="center"?"center":style.direction==="rtl"?"right":"left";
+for(const line of lines.values()){const x=ctx.textAlign==="right"?line.right:ctx.textAlign==="center"?(line.left+line.right)/2:line.left;ctx.fillText(line.text,x,line.bottom-2)}
+}
+canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},"image/jpeg",0.95);
+}
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}};
 const TABS=["prod","price","sales","report"];
 function show(t){TABS.forEach(x=>{$("p-"+x).classList.toggle("active",x===t);$("t-"+x).classList.toggle("active",x===t)});try{localStorage.setItem("app_tab",t)}catch(_){}
@@ -3169,19 +3224,24 @@ TABS.forEach(x=>$("t-"+x).addEventListener("click",()=>show(x)));
 const sum=a=>a.reduce((s,x)=>s+(x||0),0);
 const two=(a,m,d=0)=>`<div class="ln"><small>خودکار</small> ${F(a,d)}</div><div class="ln"><small>دستی</small> ${F(m,d)}</div>`;
 const key=s=>toEnglishDigits(String(s||"")).toLowerCase();
+function dateKey(raw){const parts=key(normalizeDate(raw)).split("/");if(parts.length!==3||parts.some(part=>!/^\d+$/.test(part)))return "";return parts[0].padStart(4,"0")+parts[1].padStart(2,"0")+parts[2].padStart(2,"0")}
 let lastRows=[];
 function renderReport(){
 const plans=(rd("pricing_plans_v1")||{}).plans||{},prods=Object.values((rd("formulation_plans_v1")||{}).plans||{}),sales=Object.values((rd("sales_records_v1")||{}).records||{});
 const q=key($("q").value).trim();
-let rows=sales.map(r=>({r,c:salesCalc(r,plans)})).filter(x=>!q||key([x.r.date,x.r.product,x.r.customerCode1,x.r.customerCode2].join(" ")).includes(q));
+const from=dateKey($("fromDate").value),to=dateKey($("toDate").value);
+const inDateRange=raw=>{const d=dateKey(raw);return(!from||(d&&d>=from))&&(!to||(d&&d<=to))};
+let rows=sales.map(r=>({r,c:salesCalc(r,plans)})).filter(x=>inDateRange(x.r.date)&&(!q||key([x.r.date,x.r.product,x.r.customerCode1,x.r.customerCode2].join(" ")).includes(q)));
+const filteredPricing=Object.values(plans).filter(p=>inDateRange(p.date)),filteredProduction=prods.filter(p=>inDateRange(p.date));
 rows.sort((a,b)=>key(b.r.date).localeCompare(key(a.r.date)));lastRows=rows;
 const S=k=>sum(rows.map(x=>x.c[k]));
-$("kpis").innerHTML=[["تعداد فروش",fmt(rows.length)],["جمع وزن تحویل (کیلوگرم)",fmt(S("w"),2)],["جمع کل تمام‌شده",two(S("aTC"),S("mTC"))],["جمع کل فروش",two(S("aTS"),S("mTS"))],["سود کل",two(S("aTP"),S("mTP"))]].map(([l,v])=>`<div class="kc"><div class="kl">${l}</div><div class="kv">${v}</div></div>`).join("");
+$("kpis").innerHTML=[["تعداد فروش",fmt(rows.length)],["جمع وزن تحویل (کیلوگرم)",fmt(S("w"),2)],["جمع کل تمامشده",two(S("aTC"),S("mTC"))],["جمع کل فروش",two(S("aTS"),S("mTS"))],["سود کل",two(S("aTP"),S("mTP"))]].map(([l,v])=>`<div class="kc"><div class="kl">${l}</div><div class="kv">${v}</div></div>`).join("");
 $("salesBody").innerHTML=rows.map(({r,c},i)=>`<tr><td>${toPersianDigits(i+1)}</td><td>${r.date||"—"}</td><td>${escapeHtml(r.product||"—")}</td><td>${escapeHtml(r.customerCode1||"—")}<br>${escapeHtml(r.customerCode2||"")}</td><td>${r.withdrawW||"—"}</td><td>${r.deliveredW||"—"}</td><td>${two(c.aCost,c.mCost)}</td><td>${two(c.aSale,c.mSale)}</td><td>${two(c.aProfit,c.mProfit)}</td><td>${two(c.aTC,c.mTC)}</td><td>${two(c.aTS,c.mTS)}</td><td>${two(c.aTP,c.mTP)}</td></tr>`).join("")||'<tr><td colspan="12" class="empty">موردی ثبت نشده است</td></tr>';
-$("priceBody").innerHTML=Object.values(plans).map(p=>{const a=pricingAuto(p),m=k=>{const v=parseNumericValue(p[k]);return Number.isFinite(v)?v:null};return `<tr><td>${escapeHtml(p.planNumber||"—")}</td><td>${p.date||"—"}</td><td>${escapeHtml(p.productName||"—")}</td><td>${two(a.cost,m("manualFinalCost"))}</td><td>${two(a.sale,m("manualSalePrice"))}</td><td>${two(a.profit,m("manualProfit"))}</td></tr>`}).join("")||'<tr><td colspan="6" class="empty">موردی ثبت نشده است</td></tr>';
-$("prodBody").innerHTML=prods.map(p=>{const tp=sum((p.items||[]).map(i=>{const v=parseNumericValue(i.phr);return Number.isFinite(v)?Math.max(0,v):0}));const b=parseNumericValue(p.batchCount),bn=Number.isFinite(b)?Math.max(0,b):0,cons=tp*bn,nw=parseNumericValue(p.netWithdrawal),d=Number.isFinite(nw)?nw-cons:null;return `<tr><td>${escapeHtml(p.planNumber||"—")}</td><td>${p.date||"—"}</td><td>${escapeHtml(p.productName||"—")}</td><td>${p.batchCount||"—"}</td><td>${fmt(cons,2)}</td><td>${p.netWithdrawal||"—"}</td><td>${d===null?"—":(d>0?"+":"")+fmt(d,2)}</td><td>${p.wasteAmount||"—"}</td><td>${p.bagCount||"—"}</td></tr>`}).join("")||'<tr><td colspan="9" class="empty">موردی ثبت نشده است</td></tr>'}
+$("priceBody").innerHTML=filteredPricing.map(p=>{const a=pricingAuto(p),m=k=>{const v=parseNumericValue(p[k]);return Number.isFinite(v)?v:null};return `<tr><td>${escapeHtml(p.planNumber||"—")}</td><td>${p.date||"—"}</td><td>${escapeHtml(p.productName||"—")}</td><td>${two(a.cost,m("manualFinalCost"))}</td><td>${two(a.sale,m("manualSalePrice"))}</td><td>${two(a.profit,m("manualProfit"))}</td></tr>`}).join("")||'<tr><td colspan="6" class="empty">موردی ثبت نشده است</td></tr>';
+$("prodBody").innerHTML=filteredProduction.map(p=>{const tp=sum((p.items||[]).map(i=>{const v=parseNumericValue(i.phr);return Number.isFinite(v)?Math.max(0,v):0}));const b=parseNumericValue(p.batchCount),bn=Number.isFinite(b)?Math.max(0,b):0,cons=tp*bn,nw=parseNumericValue(p.netWithdrawal),d=Number.isFinite(nw)?nw-cons:null;return `<tr><td>${escapeHtml(p.planNumber||"—")}</td><td>${p.date||"—"}</td><td>${escapeHtml(p.productName||"—")}</td><td>${p.batchCount||"—"}</td><td>${fmt(cons,2)}</td><td>${p.netWithdrawal||"—"}</td><td>${d===null?"—":(d>0?"+":"")+fmt(d,2)}</td><td>${p.wasteAmount||"—"}</td><td>${p.bagCount||"—"}</td></tr>`}).join("")||'<tr><td colspan="9" class="empty">موردی ثبت نشده است</td></tr>'}
 $("q").addEventListener("input",renderReport);
-$("csvBtn").addEventListener("click",()=>{const n=x=>x===null||x===undefined?"":Math.round(x*100)/100;const h=["تاریخ","کالا","کد مشتری ۱","کد مشتری ۲","وزن برداشت","وزن تحویل","تمام‌شده خودکار","تمام‌شده دستی","فروش خودکار","فروش دستی","سود هر کیلو خودکار","سود هر کیلو دستی","جمع تمام‌شده خودکار","جمع تمام‌شده دستی","جمع فروش خودکار","جمع فروش دستی","سود کل خودکار","سود کل دستی"];
+["fromDate","toDate"].forEach(id=>{const el=$(id);el.addEventListener("input",()=>{el.value=toPersianDigits(el.value);renderReport()});el.addEventListener("blur",()=>{el.value=normalizeDate(el.value);renderReport()});el.addEventListener("focus",()=>el.select())});
+$("csvBtn").addEventListener("click",()=>{const n=x=>x===null||x===undefined?"":Math.round(x*100)/100;const h=["تاریخ","کالا","کد مشتری ۱","کد مشتری ۲","وزن برداشت","وزن تحویل","تمامشده خودکار","تمامشده دستی","فروش خودکار","فروش دستی","سود هر کیلو خودکار","سود هر کیلو دستی","جمع تمامشده خودکار","جمع تمامشده دستی","جمع فروش خودکار","جمع فروش دستی","سود کل خودکار","سود کل دستی"];
 const L=[h].concat(lastRows.map(({r,c})=>[r.date,r.product,r.customerCode1,r.customerCode2,r.withdrawW,r.deliveredW,c.aCost,c.mCost,c.aSale,c.mSale,c.aProfit,c.mProfit,c.aTC,c.mTC,c.aTS,c.mTS,c.aTP,c.mTP].map((v,i)=>i<6?toEnglishDigits(v||""):n(v))));
 const csv="\ufeff"+L.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="sales-report.csv";document.body.appendChild(a);a.click();a.remove()});
