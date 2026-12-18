@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>برنامه جامع تولید و قیمت و فروش</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6fb}
+.tabbar{display:flex;gap:6px;padding:8px 14px;background:#0f172a;height:52px}
+.tabbar button{flex:1;max-width:260px;border:none;border-radius:9px;background:#1e293b;color:#cbd5e1;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+.tabbar button.active{background:#2563eb;color:#fff}
+.tp{display:none;height:calc(100vh - 52px)}.tp.active{display:block}
+iframe{width:100%;height:100%;border:0;display:block}
+</style></head><body>
+<div class="tabbar"><button id="t-prod">برنامه تولید</button><button id="t-price">قیمت و فروش</button></div>
+<div class="tp" id="p-prod"><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;برنامه تولید&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --sale-color: #7c3aed;
+      --success: #059669;
+      --danger: #dc2626;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 14px 48px;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; border: 2px solid #334155; padding: 16px; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+
+    .toolbar select {
+      min-width: 240px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .scale-label { font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .toolbar select#printScaleSelect { min-width: 90px; }
+
+    .warn {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .warn[hidden] { display: none; }
+    .warn.danger { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+
+    .form-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; }
+
+    h1 { margin: 0; font-size: 2.4rem; font-weight: 800; text-align: right; }
+
+    .product-wrap { display: inline-flex; flex-direction: column; gap: 4px; align-items: center; min-width: 360px; }
+    .product-wrap label { font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+
+    input#productNameInput {
+      font-size: 1.8rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-color: #94a3b8;
+      color: #0f172a;
+      direction: ltr;
+      text-align: center;
+      width: 100%;
+    }
+
+    .top-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      flex-wrap: wrap;
+    }
+
+    .meta-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .meta-group.stack { flex-direction: column; }
+
+    .meta-field { display: flex; flex-direction: column; gap: 4px; min-width: 260px; }
+    .meta-field label { font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+
+    .code-pair { display: flex; flex-direction: column; gap: 8px; }
+    .code-pair input { min-width: 220px; text-align: center; font-weight: 700; font-size: 1.5rem; }
+
+    input#dateInput, input#planNumberInput {
+      direction: rtl;
+      text-align: right;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: transparent; color: var(--danger); padding: 6px 10px; font-size: 1rem; }
+    .btn-danger:hover { background: #fef2f2; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-label { font-size: 1rem; color: var(--muted); font-weight: 600; }
+
+    .kpi-sub-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .kpi-sub-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 3px; }
+
+    .kpi-value { font-size: 1.95rem; font-weight: 700; color: var(--primary); overflow-wrap: anywhere; }
+    .kpi-value.sale-price { color: var(--sale-color); }
+    .kpi-value.profit-positive { color: var(--success); }
+    .kpi-value.profit-negative { color: var(--danger); }
+
+    .manual-input { font-size: 1.55rem !important; font-weight: 700; padding: 6px 9px !important; background: #fff !important; }
+
+    .pct-input-wrap { display: flex; align-items: center; gap: 6px; }
+    .pct-input-wrap input { font-size: 1.7rem; font-weight: 700; padding: 6px 10px; }
+    .pct-symbol { font-weight: 700; color: var(--muted); font-size: 1.5rem; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title { margin: 0 0 14px; font-size: 1.15rem; }
+
+    input, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 1.25rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    textarea { resize: vertical; min-height: 90px; font-size: 1.1rem; }
+
+    input[data-field=&quot;name&quot;] { min-width: 260px; padding: 11px 13px; font-size: 1.5rem; font-weight: 600; }
+    input[data-field=&quot;phr&quot;], input[data-field=&quot;price&quot;] { font-weight: 700; font-size: 1.5rem; }
+
+    input#batchCountInput {
+      border-color: #93c5fd;
+      background: #eff6ff;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    input.invalid { border-color: var(--danger) !important; background: #fef2f2 !important; }
+
+    input:focus, textarea:focus { outline: 2px solid rgba(37, 99, 235, 0.25); border-color: var(--primary); }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+
+    th, td { padding: 10px 8px; border: 1px solid var(--border); text-align: right; vertical-align: middle; }
+
+    th.col-name, td.col-name { width: 28%; min-width: 280px; }
+    th.col-phr { width: 145px; }
+    th.col-batch { width: 130px; text-align: center; }
+    th.col-cons { width: 165px; }
+    th.col-price { width: 215px; }
+    th.col-pct { width: 125px; }
+    th.col-cpct { width: 135px; }
+    th.col-row { width: 65px; text-align: center; }
+    td.row-num { text-align: center; }
+    th.col-del { width: 60px; }
+
+    th { font-size: 1rem; color: var(--text); font-weight: 700; background: #f1f5f9; }
+
+    tfoot td { background: #f1f5f9; font-weight: 700; color: var(--text); font-size: 1.05rem; }
+
+    .num-out { font-weight: 700; font-size: 1.5rem; white-space: nowrap; }
+
+    .post-table-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+      align-items: stretch;
+    }
+
+    .sub-section-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .sub-section-row label { font-weight: 600; font-size: 1.05rem; }
+    .sub-section-row input { max-width: 210px; text-align: left; font-weight: 700; font-size: 1.5rem; }
+
+    .diff-display { font-size: 1.4rem; font-weight: 700; direction: rtl; }
+    .diff-positive { color: var(--success); }
+    .diff-negative { color: var(--danger); }
+
+    .notes-panel { margin-bottom: 0; padding: 12px; display: flex; flex-direction: column; }
+    .notes-panel textarea { flex: 1; }
+
+    .print-meta { display: none; text-align: right; font-size: 0.9rem; color: var(--text); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 720px) {
+      .post-table-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ================= PRINT: single A4 page ================= */
+    @page { size: A4 portrait; margin: 6mm; }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body { width: 100%; }
+
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        color: #000 !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        border: 2px solid #000 !important;
+        padding: 2mm !important;
+      }
+
+      .container, .container * { color: #000 !important; }
+
+      .toolbar, .warn, .toast,
+      th:last-child, td:last-child { display: none !important; }
+
+      .print-meta { display: block !important; font-size: 10.5px !important; margin-top: 6px !important; }
+
+      .form-head { margin-bottom: 6px !important; gap: 8px !important; flex-wrap: nowrap !important; }
+      h1 { font-size: 26px !important; margin: 0 !important; }
+      .product-wrap { min-width: 0 !important; }
+      .product-wrap label { font-size: 10px !important; color: #000 !important; }
+      input#productNameInput { font-size: 21px !important; padding: 1px 4px !important; width: 340px !important; }
+
+      .top-meta-bar {
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+        padding: 5px 9px !important;
+        margin-bottom: 7px !important;
+        border: 1.5px solid #000 !important;
+        border-radius: 6px !important;
+      }
+      .meta-group { gap: 6px !important; }
+      .meta-field { min-width: 0 !important; gap: 1px !important; }
+      .meta-field label { font-size: 10.5px !important; color: #000 !important; }
+      input#dateInput, input#planNumberInput { font-size: 17px !important; width: 150px !important; }
+      .code-pair { gap: 3px !important; }
+      .code-pair input { min-width: 0 !important; width: 150px !important; font-size: 17px !important; border: 1px solid #000 !important; }
+
+      .kpi-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; margin-bottom: 7px !important; }
+      .kpi-card { padding: 5px 7px !important; gap: 4px !important; border: 1.5px solid #000 !important; border-radius: 6px !important; }
+      .kpi-label { font-size: 10.5px !important; color: #000 !important; }
+      .kpi-sub-box { padding: 2px 5px !important; border: 1px solid #000 !important; border-radius: 4px !important; background: #fff !important; }
+      .kpi-sub-title { font-size: 9.5px !important; color: #000 !important; margin-bottom: 0 !important; }
+      .kpi-sub-box.auto-box { background: #e5e7eb !important; }
+      .kpi-value { font-size: 18px !important; }
+      .manual-input, .pct-input-wrap input { font-size: 16.5px !important; padding: 1px 3px !important; }
+      .pct-symbol { font-size: 16px !important; color: #000 !important; }
+
+      .panel { padding: 6px 8px !important; margin-bottom: 7px !important; border: 1.5px solid #000 !important; border-radius: 6px !important; }
+      .panel-title { font-size: 12px !important; margin: 0 0 4px !important; }
+
+      .table-wrap { overflow: visible !important; }
+      table { min-width: 0 !important; width: 100% !important; border: 1.5px solid #000 !important; }
+      th, td { padding: 3px 5px !important; font-size: 13px !important; border: 1px solid #000 !important; }
+      th { background: #d1d5db !important; color: #000 !important; font-size: 12.5px !important; font-weight: 800 !important; }
+      tfoot td { background: #e5e7eb !important; border-top: 2px solid #000 !important; font-size: 12px !important; }
+      th.col-name, td.col-name { width: 30% !important; min-width: 0 !important; }
+      th.col-row { width: 6% !important; }
+      th.col-phr { width: 17% !important; }
+      th.col-batch { width: 13% !important; }
+      th.col-cons { width: 19% !important; }
+      th.col-pct { width: 15% !important; }
+      .num-out { font-size: 17.5px !important; }
+      td.row-num { font-size: 14px !important; }
+
+      input, textarea {
+        border: none !important;
+        padding: 0 3px !important;
+        background: transparent !important;
+        font-size: 14px !important;
+        color: #000 !important;
+        min-height: 0 !important;
+      }
+      input.invalid { background: transparent !important; border: none !important; }
+      input[data-field=&quot;name&quot;] { min-width: 0 !important; padding: 0 3px !important; font-size: 17.5px !important; font-weight: 600 !important; }
+      input[data-field=&quot;phr&quot;], input[data-field=&quot;price&quot;], input#batchCountInput { font-size: 17.5px !important; font-weight: 700 !important; }
+      input#batchCountInput { background: transparent !important; color: #000 !important; }
+
+      textarea { min-height: 110px !important; resize: none !important; overflow: visible !important; font-size: 13px !important; }
+
+      .post-table-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin-top: 6px !important; }
+      .sub-section-row { padding: 3px 6px !important; margin-bottom: 4px !important; border: 1px solid #000 !important; border-radius: 4px !important; background: #fff !important; }
+      .sub-section-row label { font-size: 11.5px !important; }
+      .sub-section-row input { max-width: 130px !important; font-size: 17.5px !important; }
+      .diff-display { font-size: 14px !important; }
+      .notes-panel { padding: 5px 7px !important; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;container&quot;&gt;
+
+    &lt;div class=&quot;toolbar&quot;&gt;
+      &lt;select id=&quot;planSelect&quot; title=&quot;برنامه‌های ذخیره‌شده&quot;&gt;&lt;/select&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;newPlanBtn&quot;&gt;+ برنامه جدید&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;deletePlanBtn&quot;&gt;حذف این برنامه&lt;/button&gt;
+      &lt;button class=&quot;btn-primary&quot; id=&quot;addRowBtn&quot;&gt;+ افزودن ماده&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;printBtn&quot;&gt;چاپ گزارش&lt;/button&gt;
+      &lt;label class=&quot;scale-label&quot;&gt;مقیاس چاپ:
+        &lt;select id=&quot;printScaleSelect&quot;&gt;
+          &lt;option value=&quot;100&quot;&gt;۱۰۰٪&lt;/option&gt;
+          &lt;option value=&quot;95&quot; selected&gt;۹۵٪&lt;/option&gt;
+          &lt;option value=&quot;90&quot;&gt;۹۰٪&lt;/option&gt;
+          &lt;option value=&quot;85&quot;&gt;۸۵٪&lt;/option&gt;
+          &lt;option value=&quot;80&quot;&gt;۸۰٪&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;jpgBtn&quot;&gt;دانلود JPEG&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;pdfBtn&quot;&gt;دانلود PDF&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;exportJsonBtn&quot;&gt;پشتیبان‌گیری (JSON)&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;importJsonBtn&quot;&gt;بازیابی پشتیبان&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;resetBtn&quot;&gt;پاک کردن فرم&lt;/button&gt;
+      &lt;input type=&quot;file&quot; id=&quot;importFile&quot; accept=&quot;application/json,.json&quot; style=&quot;display:none; width:auto;&quot; /&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;warn&quot; id=&quot;storageWarn&quot; hidden&gt;هشدار: ذخیره‌سازی مرورگر در دسترس نیست. اطلاعات با بستن یا رفرش صفحه از بین می‌رود. به‌طور مرتب «پشتیبان‌گیری (JSON)» بگیرید.&lt;/div&gt;
+    &lt;div class=&quot;warn danger&quot; id=&quot;invalidWarn&quot; hidden&gt;بعضی مقادیر نامعتبر هستند (کادر قرمز) و در محاسبات صفر حساب می‌شوند.&lt;/div&gt;
+
+    &lt;header class=&quot;form-head&quot;&gt;
+      &lt;h1&gt;برنامه تولید&lt;/h1&gt;
+      &lt;div class=&quot;product-wrap&quot;&gt;
+        &lt;label for=&quot;productNameInput&quot;&gt;نام / کد کالا&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;productNameInput&quot; /&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;div class=&quot;top-meta-bar&quot;&gt;
+      &lt;div class=&quot;meta-group stack&quot;&gt;
+        &lt;div class=&quot;meta-field&quot;&gt;
+          &lt;label for=&quot;dateInput&quot;&gt;تاریخ&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;dateInput&quot; maxlength=&quot;12&quot; /&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;meta-field&quot;&gt;
+          &lt;label for=&quot;planNumberInput&quot;&gt;شماره برنامه&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;planNumberInput&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;meta-group&quot;&gt;
+        &lt;div class=&quot;meta-field&quot;&gt;
+          &lt;label&gt;کد مشتری&lt;/label&gt;
+          &lt;div class=&quot;code-pair&quot;&gt;
+            &lt;input type=&quot;text&quot; id=&quot;customerCode1Input&quot; /&gt;
+            &lt;input type=&quot;text&quot; id=&quot;customerCode2Input&quot; /&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;section class=&quot;panel&quot;&gt;
+      &lt;h2 class=&quot;panel-title&quot;&gt;جدول اجزای فرمولاسیون&lt;/h2&gt;
+      &lt;div class=&quot;table-wrap&quot;&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th class=&quot;col-row&quot;&gt;ردیف&lt;/th&gt;
+              &lt;th class=&quot;col-name&quot;&gt;کد / نام ماده اولیه&lt;/th&gt;
+              &lt;th class=&quot;col-phr&quot;&gt;مقدار فرمول (کیلوگرم)&lt;/th&gt;
+              &lt;th class=&quot;col-batch&quot;&gt;تعداد بچ&lt;/th&gt;
+              &lt;th class=&quot;col-cons&quot;&gt;مواد مصرفی (کیلوگرم)&lt;/th&gt;
+              &lt;th class=&quot;col-pct&quot;&gt;درصد وزنی&lt;/th&gt;
+              &lt;th class=&quot;col-del&quot;&gt;حذف&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody id=&quot;rowsBody&quot;&gt;&lt;/tbody&gt;
+          &lt;tfoot&gt;
+            &lt;tr&gt;
+              &lt;td colspan=&quot;2&quot;&gt;جمع کل&lt;/td&gt;
+              &lt;td class=&quot;num-out&quot; id=&quot;footerTotalPhrOut&quot;&gt;۰&lt;/td&gt;
+              &lt;td&gt;&lt;/td&gt;
+              &lt;td class=&quot;num-out&quot; id=&quot;totalConsumedOut&quot;&gt;۰&lt;/td&gt;
+              &lt;td class=&quot;num-out&quot;&gt;۱۰۰٪&lt;/td&gt;
+              &lt;td&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tfoot&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;post-table-grid&quot;&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;sub-section-row&quot;&gt;
+            &lt;label for=&quot;netWithdrawalInput&quot;&gt;برداشت خالص (کیلوگرم):&lt;/label&gt;
+            &lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; id=&quot;netWithdrawalInput&quot; /&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;sub-section-row&quot;&gt;
+            &lt;label&gt;کسری / مازاد (کیلوگرم):&lt;/label&gt;
+            &lt;div class=&quot;diff-display&quot; id=&quot;shortageSurplusOut&quot;&gt;—&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;sub-section-row&quot;&gt;
+            &lt;label for=&quot;wasteAmountInput&quot;&gt;مقدار ضایعات (کیلوگرم):&lt;/label&gt;
+            &lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; id=&quot;wasteAmountInput&quot; /&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;sub-section-row&quot; style=&quot;margin-bottom: 0;&quot;&gt;
+            &lt;label for=&quot;bagCountInput&quot;&gt;تعداد کیسه تولیدی:&lt;/label&gt;
+            &lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; id=&quot;bagCountInput&quot; /&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;section class=&quot;panel notes-panel&quot;&gt;
+          &lt;h2 class=&quot;panel-title&quot; style=&quot;margin-bottom: 8px; font-size: 1rem;&quot;&gt;توضیحات&lt;/h2&gt;
+          &lt;textarea id=&quot;notesInput&quot;&gt;&lt;/textarea&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;div class=&quot;print-meta&quot; id=&quot;printMeta&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;toast&quot; id=&quot;toast&quot;&gt;&lt;/div&gt;
+
+  &lt;script&gt;
+    const STORAGE_KEY = &quot;formulation_plans_v1&quot;;
+    const OLD_KEY = &quot;formulation_plans_v1_old&quot;;
+    const PALETTE = [&quot;#2563eb&quot;, &quot;#059669&quot;, &quot;#d97706&quot;, &quot;#7c3aed&quot;, &quot;#db2777&quot;, &quot;#0891b2&quot;, &quot;#4f46e5&quot;, &quot;#65a30d&quot;];
+    const PERSIAN_DIGITS = [&quot;۰&quot;, &quot;۱&quot;, &quot;۲&quot;, &quot;۳&quot;, &quot;۴&quot;, &quot;۵&quot;, &quot;۶&quot;, &quot;۷&quot;, &quot;۸&quot;, &quot;۹&quot;];
+    const NUMERIC_IDS = [&quot;netWithdrawalInput&quot;, &quot;wasteAmountInput&quot;, &quot;bagCountInput&quot;];
+
+    function toPersianDigits(str) {
+      return String(str ?? &quot;&quot;).replace(/\d/g, (d) =&gt; PERSIAN_DIGITS[Number(d)]);
+    }
+
+    // Also converts the Persian decimal separator (٫) to &quot;.&quot;
+    function toEnglishDigits(str) {
+      return String(str ?? &quot;&quot;)
+        .replace(/[۰-۹]/g, (d) =&gt; String(&quot;۰۱۲۳۴۵۶۷۸۹&quot;.indexOf(d)))
+        .replace(/[٠-٩]/g, (d) =&gt; String(&quot;٠١٢٣٤٥٦٧٨٩&quot;.indexOf(d)))
+        .replace(/٫/g, &quot;.&quot;);
+    }
+
+    function parseNumericValue(val) {
+      if (val === &quot;&quot; || val === null || val === undefined) return NaN;
+      const cleaned = toEnglishDigits(val).replace(/,/g, &quot;&quot;).replace(/٬/g, &quot;&quot;).trim();
+      if (cleaned === &quot;&quot; || cleaned === &quot;-&quot; || cleaned === &quot;.&quot;) return NaN;
+      const num = Number(cleaned);
+      return Number.isFinite(num) ? num : NaN;
+    }
+
+    // A non-empty value that cannot be read as a number
+    function isInvalid(str) {
+      const s = toEnglishDigits(str).replace(/,/g, &quot;&quot;).replace(/٬/g, &quot;&quot;).trim();
+      if (s === &quot;&quot; || s === &quot;-&quot; || s === &quot;.&quot; || s === &quot;-.&quot;) return false;
+      return !Number.isFinite(Number(s));
+    }
+
+    function formatPriceInput(val, allowNeg = false) {
+      const eng = toEnglishDigits(val);
+      const isNeg = allowNeg &amp;&amp; eng.trim().startsWith(&quot;-&quot;);
+      const rawDigits = eng.replace(/[^\d.]/g, &quot;&quot;);
+      if (!rawDigits) return isNeg ? &quot;-&quot; : &quot;&quot;;
+      const parts = rawDigits.split(&quot;.&quot;);
+      const intPart = parts[0].replace(/^0+(?=\d)/, &quot;&quot;);
+      const withCommas = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, &quot;,&quot;);
+      let result = (isNeg ? &quot;-&quot; : &quot;&quot;) + withCommas;
+      if (parts.length &gt; 1) result += &quot;.&quot; + parts[1];
+      return toPersianDigits(result);
+    }
+
+    function formatDecimalPersian(val, allowNeg = false) {
+      const eng = toEnglishDigits(val);
+      const neg = allowNeg &amp;&amp; eng.trim().startsWith(&quot;-&quot;);
+      return toPersianDigits((neg ? &quot;-&quot; : &quot;&quot;) + eng.replace(/[^0-9.]/g, &quot;&quot;));
+    }
+
+    // Reformat an input&#x27;s value while keeping the caret in the right place
+    function applyFormat(el, formatter) {
+      const old = el.value;
+      const pos = el.selectionStart;
+      const nv = formatter(old);
+      if (nv === old) return nv;
+      el.value = nv;
+      let np;
+      if (pos === null || pos &gt;= old.length) {
+        np = nv.length;
+      } else if (old.length === nv.length) {
+        np = pos;
+      } else {
+        const isSig = (c) =&gt; /[0-9۰-۹٠-٩.٫\-]/.test(c);
+        let before = 0;
+        for (let i = 0; i &lt; pos; i++) if (isSig(old[i])) before++;
+        if (before === 0) {
+          np = 0;
+        } else {
+          let count = 0;
+          np = nv.length;
+          for (let i = 0; i &lt; nv.length; i++) {
+            if (isSig(nv[i])) count++;
+            if (count === before) { np = i + 1; break; }
+          }
+        }
+      }
+      try { el.setSelectionRange(np, np); } catch (_) {}
+      return nv;
+    }
+
+    const DEFAULT_DATA = {
+      date: &quot;&quot;,
+      planNumber: &quot;&quot;,
+      productName: &quot;&quot;,
+      customerCode1: &quot;&quot;,
+      customerCode2: &quot;&quot;,
+      markupPct: &quot;&quot;,
+      batchCount: &quot;&quot;,
+      netWithdrawal: &quot;&quot;,
+      manualFinalCost: &quot;&quot;,
+      manualSalePrice: &quot;&quot;,
+      manualProfit: &quot;&quot;,
+      wasteAmount: &quot;&quot;,
+      bagCount: &quot;&quot;,
+      notes: &quot;&quot;,
+      items: [
+        { id: &quot;item-1&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-2&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-3&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-4&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-5&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-6&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-7&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-8&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-9&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-10&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-11&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-12&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-13&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-14&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-15&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-16&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; }
+      ]
+    };
+
+    function newJob() { return &quot;job-&quot; + Date.now() + &quot;-&quot; + Math.random().toString(36).slice(2, 7); }
+    function blankState() { const b = JSON.parse(JSON.stringify(DEFAULT_DATA)); b.job = newJob(); return b; }
+    function newId() { return &quot;plan-&quot; + Date.now() + &quot;-&quot; + Math.random().toString(36).slice(2, 6); }
+
+    function normalizeParsedState(p) {
+      if (p &amp;&amp; Array.isArray(p.items) &amp;&amp; p.items.length &gt; 0) {
+        return {
+          job: p.job || newJob(),
+          date: migrateDate(p.date ?? &quot;&quot;),
+          planNumber: p.planNumber ?? &quot;&quot;,
+          productName: p.productName ?? &quot;&quot;,
+          customerCode1: p.customerCode1 ?? p.customerCode ?? &quot;&quot;,
+          customerCode2: p.customerCode2 ?? &quot;&quot;,
+          markupPct: p.markupPct ?? &quot;&quot;,
+          batchCount: p.batchCount ?? &quot;&quot;,
+          netWithdrawal: p.netWithdrawal ?? &quot;&quot;,
+          manualFinalCost: p.manualFinalCost ?? &quot;&quot;,
+          manualSalePrice: p.manualSalePrice ?? &quot;&quot;,
+          manualProfit: p.manualProfit ?? &quot;&quot;,
+          wasteAmount: p.wasteAmount ?? &quot;&quot;,
+          bagCount: p.bagCount ?? &quot;&quot;,
+          notes: p.notes ?? &quot;&quot;,
+          items: p.items.map((it) =&gt; ({
+            id: it.id || (&quot;item-&quot; + Math.random().toString(36).slice(2, 8)),
+            name: (it.name === &quot;ماده جدید&quot; &amp;&amp; !it.phr &amp;&amp; !it.price) ? &quot;&quot; : (it.name ?? &quot;&quot;),
+            phr: it.phr ?? &quot;&quot;,
+            price: it.price ?? &quot;&quot;
+          }))
+        };
+      }
+      return null;
+    }
+
+    function sanitizeStore(p) {
+      if (!p || typeof p.plans !== &quot;object&quot; || !p.plans) return null;
+      const plans = {};
+      Object.keys(p.plans).forEach((k) =&gt; {
+        const n = normalizeParsedState(p.plans[k]);
+        if (n) plans[k] = n;
+      });
+      const ids = Object.keys(plans);
+      if (!ids.length) return null;
+      return { currentId: plans[p.currentId] ? p.currentId : ids[0], plans };
+    }
+
+    function testStorage() {
+      try {
+        const k = &quot;__t&quot;;
+        window.localStorage.setItem(k, &quot;1&quot;);
+        window.localStorage.removeItem(k);
+        return true;
+      } catch (_) { return false; }
+    }
+
+    let storageOK = testStorage();
+
+    function loadStore() {
+      if (storageOK) {
+        try {
+          const s = window.localStorage.getItem(STORAGE_KEY);
+          if (s) {
+            const st = sanitizeStore(JSON.parse(s));
+            if (st) return st;
+          }
+          const old = window.localStorage.getItem(OLD_KEY);
+          if (old) {
+            const n = normalizeParsedState(JSON.parse(old));
+            if (n) {
+              const id = newId();
+              return { currentId: id, plans: { [id]: n } };
+            }
+          }
+        } catch (_) {}
+      }
+      const id = newId();
+      return { currentId: id, plans: { [id]: blankState() } };
+    }
+
+    let store = loadStore();
+    let state = store.plans[store.currentId];
+
+    function persist() {
+      if (!storageOK) { showStorageWarn(); return; }
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (_) {
+        storageOK = false;
+        showStorageWarn();
+      }
+    }
+
+    function showStorageWarn() {
+      document.getElementById(&quot;storageWarn&quot;).hidden = storageOK;
+    }
+
+    function saveState_orig() {
+      store.plans[store.currentId] = state;
+      persist();
+      renderPlanSelect();
+    }
+
+    function planLabel(p) {
+      return `${p.planNumber || &quot;بدون شماره&quot;} | ${p.productName || &quot;بدون نام&quot;} | ${p.date || &quot;بدون تاریخ&quot;}`;
+    }
+
+    function renderPlanSelect() {
+      const sel = document.getElementById(&quot;planSelect&quot;);
+      sel.innerHTML = &quot;&quot;;
+      Object.keys(store.plans).forEach((id) =&gt; {
+        const o = document.createElement(&quot;option&quot;);
+        o.value = id;
+        o.textContent = planLabel(store.plans[id]);
+        if (id === store.currentId) o.selected = true;
+        sel.appendChild(o);
+      });
+    }
+
+    function fmt(num, decimals = 0) {
+      if (!Number.isFinite(num)) return &quot;۰&quot;;
+      const formatted = new Intl.NumberFormat(&quot;en-US&quot;, {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: decimals
+      }).format(num);
+      return toPersianDigits(formatted);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById(&quot;toast&quot;);
+      toast.textContent = msg;
+      toast.classList.add(&quot;show&quot;);
+      setTimeout(() =&gt; toast.classList.remove(&quot;show&quot;), 2200);
+    }
+
+    // Date: typed as day, month, year (e.g. 5 2 1405) and shown as year/month/day (1405/2/5)
+    function normalizeDate(raw) {
+      const eng = toEnglishDigits(raw).trim();
+      if (!eng) return &quot;&quot;;
+      const pad = (x) =&gt; (String(x).length === 1 ? &quot;0&quot; + x : String(x));
+      const out = (y, m, d) =&gt; toPersianDigits(`${y}/${pad(m)}/${pad(d)}`);
+      if (/[^\d]/.test(eng)) {
+        const parts = eng.split(/[^\d]+/).filter(Boolean);
+        if (parts.length !== 3) return toPersianDigits(parts.join(&quot;/&quot;));
+        if (parts[0].length === 4) return out(parts[0], parts[1], parts[2]);
+        if (parts[2].length !== 4) return toPersianDigits(parts.join(&quot;/&quot;));
+        return out(parts[2], parts[1], parts[0]);
+      }
+      const dg = eng.slice(0, 8);
+      if (dg.length &lt; 6) return toPersianDigits(dg);
+      const y = dg.slice(-4);
+      const pre = dg.slice(0, -4);
+      let d, m;
+      if (pre.length === 2) { d = pre[0]; m = pre[1]; }
+      else if (pre.length === 3) {
+        if (Number(pre.slice(0, 2)) &lt;= 31) { d = pre.slice(0, 2); m = pre[2]; }
+        else { d = pre[0]; m = pre.slice(1); }
+      } else { d = pre.slice(0, 2); m = pre.slice(2); }
+      return out(y, m, d);
+    }
+
+    // Older saved dates are converted to year/month/day on load
+    function migrateDate(v) { return normalizeDate(v); }
+
+    function computeMetrics() {
+      const totalPhr = state.items.reduce((sum, item) =&gt; {
+        const val = parseNumericValue(item.phr);
+        return sum + (Number.isFinite(val) ? Math.max(0, val) : 0);
+      }, 0);
+
+      const parsedBatch = parseNumericValue(state.batchCount);
+      const batchNum = Number.isFinite(parsedBatch) ? Math.max(0, parsedBatch) : 0;
+
+      let autoFinalCost = 0;
+      let totalConsumed = 0;
+
+      const rows = state.items.map((item, idx) =&gt; {
+        const parsedPhr = parseNumericValue(item.phr);
+        const phr = Number.isFinite(parsedPhr) ? Math.max(0, parsedPhr) : 0;
+        const consumed = batchNum * phr;
+        totalConsumed += consumed;
+
+        const parsedPrice = parseNumericValue(item.price);
+        const priceNum = Number.isFinite(parsedPrice) ? Math.max(0, parsedPrice) : 0;
+        const weightPct = totalPhr &gt; 0 ? (phr / totalPhr) * 100 : 0;
+        const costShare = totalPhr &gt; 0 ? (phr / totalPhr) * priceNum : 0;
+        autoFinalCost += costShare;
+
+        return {
+          ...item,
+          phr,
+          phrDisplay: item.phr ?? &quot;&quot;,
+          consumed,
+          priceDisplay: item.price ?? &quot;&quot;,
+          priceNum,
+          weightPct,
+          costShare,
+          color: PALETTE[idx % PALETTE.length]
+        };
+      });
+
+      rows.forEach((r) =&gt; { r.costPct = autoFinalCost &gt; 0 ? (r.costShare / autoFinalCost) * 100 : 0; });
+
+      const parsedPct = parseNumericValue(state.markupPct);
+      const pctNum = Number.isFinite(parsedPct) ? parsedPct : 0;
+
+      const autoSalePrice = autoFinalCost + (autoFinalCost * pctNum) / 100;
+      const autoProfit = autoSalePrice - autoFinalCost;
+
+      // No net withdrawal entered -&gt; no shortage/surplus (null)
+      const parsedNetW = parseNumericValue(state.netWithdrawal);
+      const diff = Number.isFinite(parsedNetW) ? parsedNetW - totalConsumed : null;
+
+      return { totalPhr, batchNum, totalConsumed, autoFinalCost, pctNum, autoSalePrice, autoProfit, rows, diff };
+    }
+
+    function invClass(str) { return isInvalid(str) ? &quot; invalid&quot; : &quot;&quot;; }
+
+    // A row with no formula amount shows empty result cells instead of zeros
+    function rowTexts(it, total) {
+      if (Number.isNaN(parseNumericValue(it.phrDisplay))) return { cons: &quot;&quot;, wp: &quot;&quot; };
+      return { cons: fmt(it.consumed, 2), wp: `${fmt(it.weightPct, 2)}٪` };
+    }
+
+    function costPctText(r, total) {
+      return total &gt; 0 ? `${fmt(r.costPct, 2)}٪` : &quot;—&quot;;
+    }
+
+    function refreshRowOutputs() {
+      const { rows, autoFinalCost } = computeMetrics();
+      document.querySelectorAll(&quot;#rowsBody tr&quot;).forEach((tr, i) =&gt; {
+        const it = rows[i];
+        if (!it) return;
+        const t = rowTexts(it, autoFinalCost);
+        tr.children[4].textContent = t.cons;
+        tr.children[5].textContent = t.wp;
+      });
+    }
+
+    function renderTable_orig() {
+      const tbody = document.getElementById(&quot;rowsBody&quot;);
+      tbody.innerHTML = &quot;&quot;;
+
+      const setVal = (id, v) =&gt; {
+        const el = document.getElementById(id);
+        if (document.activeElement !== el) el.value = v;
+      };
+
+      setVal(&quot;dateInput&quot;, toPersianDigits(state.date ?? &quot;&quot;));
+      setVal(&quot;planNumberInput&quot;, toPersianDigits(state.planNumber ?? &quot;&quot;));
+      setVal(&quot;productNameInput&quot;, state.productName ?? &quot;&quot;);
+      setVal(&quot;customerCode1Input&quot;, toPersianDigits(state.customerCode1 ?? &quot;&quot;));
+      setVal(&quot;customerCode2Input&quot;, toPersianDigits(state.customerCode2 ?? &quot;&quot;));
+      setVal(&quot;netWithdrawalInput&quot;, toPersianDigits(state.netWithdrawal ?? &quot;&quot;));
+      setVal(&quot;wasteAmountInput&quot;, toPersianDigits(state.wasteAmount ?? &quot;&quot;));
+      setVal(&quot;bagCountInput&quot;, toPersianDigits(state.bagCount ?? &quot;&quot;));
+      setVal(&quot;notesInput&quot;, toPersianDigits(state.notes ?? &quot;&quot;));
+
+      NUMERIC_IDS.forEach((id) =&gt; {
+        const el = document.getElementById(id);
+        el.classList.toggle(&quot;invalid&quot;, isInvalid(el.value));
+      });
+
+      const { rows, autoFinalCost } = computeMetrics();
+
+      rows.forEach((item, index) =&gt; {
+        const tr = document.createElement(&quot;tr&quot;);
+        const t = rowTexts(item, autoFinalCost);
+        const batchCellHtml = index === 0
+          ? `&lt;td&gt;&lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; id=&quot;batchCountInput&quot; class=&quot;${invClass(state.batchCount).trim()}&quot; value=&quot;${escapeHtml(toPersianDigits(state.batchCount ?? &quot;&quot;))}&quot; /&gt;&lt;/td&gt;`
+          : `&lt;td&gt;&lt;/td&gt;`;
+
+        tr.innerHTML = `
+          &lt;td class=&quot;num-out row-num&quot;&gt;${toPersianDigits(index + 1)}&lt;/td&gt;
+          &lt;td class=&quot;col-name&quot;&gt;&lt;input type=&quot;text&quot; data-field=&quot;name&quot; data-id=&quot;${item.id}&quot; value=&quot;${escapeHtml(item.name)}&quot; /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; class=&quot;${invClass(item.phrDisplay).trim()}&quot; data-field=&quot;phr&quot; data-id=&quot;${item.id}&quot; value=&quot;${escapeHtml(toPersianDigits(item.phrDisplay))}&quot; /&gt;&lt;/td&gt;
+          ${batchCellHtml}
+          &lt;td class=&quot;num-out&quot;&gt;${t.cons}&lt;/td&gt;
+          &lt;td class=&quot;num-out&quot;&gt;${t.wp}&lt;/td&gt;
+          &lt;td&gt;
+            &lt;button class=&quot;btn-danger&quot; data-delete=&quot;${item.id}&quot; title=&quot;حذف ردیف&quot; ${state.items.length &lt;= 1 ? &quot;disabled&quot; : &quot;&quot;}&gt;✕&lt;/button&gt;
+          &lt;/td&gt;
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderPlanSelect();
+      updateSummaryAndChart();
+    }
+
+    function updateSummaryAndChart() {
+      const { totalPhr, totalConsumed, diff } = computeMetrics();
+
+      document.getElementById(&quot;footerTotalPhrOut&quot;).textContent = fmt(totalPhr, 2);
+      document.getElementById(&quot;totalConsumedOut&quot;).textContent = fmt(totalConsumed, 2);
+
+      const diffEl = document.getElementById(&quot;shortageSurplusOut&quot;);
+      if (diff === null) {
+        diffEl.textContent = &quot;—&quot;;
+        diffEl.className = &quot;diff-display&quot;;
+      } else {
+        const formattedDiff = fmt(Math.abs(diff), 2);
+        if (diff &gt; 0) {
+          diffEl.textContent = `${formattedDiff} +`;
+          diffEl.className = &quot;diff-display diff-positive&quot;;
+        } else if (diff &lt; 0) {
+          diffEl.textContent = `${formattedDiff} -`;
+          diffEl.className = &quot;diff-display diff-negative&quot;;
+        } else {
+          diffEl.textContent = &quot;۰&quot;;
+          diffEl.className = &quot;diff-display&quot;;
+        }
+      }
+
+      document.getElementById(&quot;invalidWarn&quot;).hidden = document.querySelectorAll(&quot;input.invalid&quot;).length === 0;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&amp;/g, &quot;&amp;amp;&quot;)
+        .replace(/&lt;/g, &quot;&amp;lt;&quot;)
+        .replace(/&gt;/g, &quot;&amp;gt;&quot;)
+        .replace(/&quot;/g, &quot;&amp;quot;&quot;);
+    }
+
+    // ---------- Printing (fit everything on one A4 page) ----------
+    function printReport() {
+      const now = new Date().toLocaleString(&quot;fa-IR&quot;);
+      document.getElementById(&quot;printMeta&quot;).textContent = `تاریخ تهیه گزارش: ${now}`;
+      window.print();
+    }
+
+    window.addEventListener(&quot;beforeprint&quot;, () =&gt; {
+      normalizeDateField();
+      const sc = Number(document.getElementById(&quot;printScaleSelect&quot;).value) / 100 || 1;
+      const c = document.querySelector(&quot;.container&quot;);
+      c.style.zoom = &quot;&quot;;
+      const h = measurePrintHeight();
+      c.style.zoom = Math.max(0.35, Math.min(sc, 1040 / h));
+    });
+
+    // Measures the real height of the print layout (A4 width) with this machine&#x27;s fonts
+    function measurePrintHeight() {
+      const rules = [];
+      for (const sh of document.styleSheets) {
+        let rs; try { rs = sh.cssRules; } catch (_) { continue; }
+        for (const r of rs) if (r.type === CSSRule.MEDIA_RULE &amp;&amp; /print/.test(r.media.mediaText)) rules.push(r);
+      }
+      const html = document.documentElement, b = document.body, sw = html.style.width, bw = b.style.width;
+      rules.forEach((r) =&gt; { r.media.mediaText = &quot;all&quot;; });
+      html.style.width = &quot;748px&quot;; b.style.width = &quot;748px&quot;;
+      const ta = document.getElementById(&quot;notesInput&quot;);
+      ta.style.height = &quot;auto&quot;; ta.style.height = ta.scrollHeight + &quot;px&quot;;
+      const h = document.querySelector(&quot;.container&quot;).getBoundingClientRect().height;
+      rules.forEach((r) =&gt; { r.media.mediaText = &quot;print&quot;; });
+      html.style.width = sw; b.style.width = bw;
+      return Math.max(h, 1);
+    }
+
+    window.addEventListener(&quot;afterprint&quot;, () =&gt; {
+      document.querySelector(&quot;.container&quot;).style.zoom = &quot;&quot;;
+      document.getElementById(&quot;notesInput&quot;).style.height = &quot;&quot;;
+    });
+
+    // ---------- Field bindings ----------
+    function bindField(id, key, formatter, opts = {}) {
+      const el = document.getElementById(id);
+      el.addEventListener(&quot;input&quot;, () =&gt; {
+        const v = applyFormat(el, formatter);
+        state[key] = v;
+        if (opts.numeric) el.classList.toggle(&quot;invalid&quot;, isInvalid(v));
+        saveState();
+        if (opts.update) updateSummaryAndChart();
+        else if (opts.numeric) document.getElementById(&quot;invalidWarn&quot;).hidden = document.querySelectorAll(&quot;input.invalid&quot;).length === 0;
+      });
+    }
+
+    const identity = (v) =&gt; v;
+
+    const dateEl = document.getElementById(&quot;dateInput&quot;);
+    function normalizeDateField() {
+      const v = normalizeDate(dateEl.value);
+      dateEl.value = v;
+      state.date = v;
+      saveState();
+    }
+    dateEl.addEventListener(&quot;input&quot;, () =&gt; {
+      state.date = applyFormat(dateEl, toPersianDigits);
+      saveState();
+    });
+    dateEl.addEventListener(&quot;focus&quot;, () =&gt; dateEl.select());
+    dateEl.addEventListener(&quot;blur&quot;, normalizeDateField);
+    dateEl.addEventListener(&quot;keydown&quot;, (e) =&gt; { if (e.key === &quot;Enter&quot;) dateEl.blur(); });
+
+    bindField(&quot;planNumberInput&quot;, &quot;planNumber&quot;, toPersianDigits);
+    bindField(&quot;productNameInput&quot;, &quot;productName&quot;, identity);
+    bindField(&quot;customerCode1Input&quot;, &quot;customerCode1&quot;, toPersianDigits);
+    bindField(&quot;customerCode2Input&quot;, &quot;customerCode2&quot;, toPersianDigits);
+    bindField(&quot;netWithdrawalInput&quot;, &quot;netWithdrawal&quot;, (v) =&gt; formatDecimalPersian(v), { numeric: true, update: true });
+    bindField(&quot;wasteAmountInput&quot;, &quot;wasteAmount&quot;, (v) =&gt; formatDecimalPersian(v), { numeric: true });
+    bindField(&quot;bagCountInput&quot;, &quot;bagCount&quot;, (v) =&gt; formatPriceInput(v), { numeric: true });
+    bindField(&quot;notesInput&quot;, &quot;notes&quot;, toPersianDigits);
+
+    document.getElementById(&quot;rowsBody&quot;).addEventListener(&quot;input&quot;, (e) =&gt; {
+      const el = e.target;
+
+      if (el.id === &quot;batchCountInput&quot;) {
+        const val = applyFormat(el, (v) =&gt; formatDecimalPersian(v));
+        state.batchCount = val;
+        el.classList.toggle(&quot;invalid&quot;, isInvalid(val));
+        saveState();
+        refreshRowOutputs();
+        updateSummaryAndChart();
+        return;
+      }
+
+      const id = el.dataset.id;
+      const field = el.dataset.field;
+      if (!id || !field) return;
+
+      const target = state.items.find((x) =&gt; x.id === id);
+      if (!target) return;
+
+      if (field === &quot;name&quot;) {
+        target.name = applyFormat(el, toPersianDigits);
+      } else if (field === &quot;phr&quot;) {
+        target.phr = applyFormat(el, (v) =&gt; formatDecimalPersian(v));
+        el.classList.toggle(&quot;invalid&quot;, isInvalid(target.phr));
+      } else if (field === &quot;price&quot;) {
+        target.price = applyFormat(el, (v) =&gt; formatPriceInput(v));
+        el.classList.toggle(&quot;invalid&quot;, isInvalid(target.price));
+      }
+
+      saveState();
+      refreshRowOutputs();
+
+      updateSummaryAndChart();
+    });
+
+    document.getElementById(&quot;rowsBody&quot;).addEventListener(&quot;click&quot;, (e) =&gt; {
+      const delId = e.target.dataset.delete;
+      if (!delId || state.items.length &lt;= 1) return;
+      state.items = state.items.filter((x) =&gt; x.id !== delId);
+      saveState();
+      renderTable();
+    });
+
+    document.getElementById(&quot;addRowBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      state.items.push({
+        id: &quot;item-&quot; + Date.now() + &quot;-&quot; + Math.random().toString(36).slice(2, 6),
+        name: &quot;&quot;,
+        phr: &quot;&quot;,
+        price: &quot;&quot;
+      });
+      saveState();
+      renderTable();
+    });
+
+    // ---------- Plans management ----------
+    document.getElementById(&quot;planSelect&quot;).addEventListener(&quot;change&quot;, (e) =&gt; {
+      const id = e.target.value;
+      if (!store.plans[id]) return;
+      store.currentId = id;
+      state = store.plans[id];
+      persist();
+      renderTable();
+    });
+
+    document.getElementById(&quot;newPlanBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      const id = newId();
+      state = blankState();
+      store.plans[id] = state;
+      store.currentId = id;
+      persist();
+      renderTable();
+      showToast(&quot;برنامه جدید ایجاد شد&quot;);
+    });
+
+    document.getElementById(&quot;deletePlanBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      if (!confirm(&quot;این برنامه برای همیشه حذف شود؟&quot;)) return;
+      delete store.plans[store.currentId];
+      let ids = Object.keys(store.plans);
+      if (!ids.length) {
+        const id = newId();
+        store.plans[id] = blankState();
+        ids = [id];
+      }
+      store.currentId = ids[0];
+      state = store.plans[store.currentId];
+      persist();
+      renderTable();
+      showToast(&quot;برنامه حذف شد&quot;);
+    });
+
+    document.getElementById(&quot;resetBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      if (!confirm(&quot;همه مقادیر این برنامه پاک شود؟ این کار قابل بازگشت نیست.&quot;)) return;
+      state = blankState();
+      store.plans[store.currentId] = state;
+      persist();
+      renderTable();
+      showToast(&quot;فرم پاک شد&quot;);
+    });
+
+    document.getElementById(&quot;exportJsonBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      const blob = new Blob([JSON.stringify(store)], { type: &quot;application/json&quot; });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(&quot;a&quot;);
+      a.href = url;
+      a.download = &quot;production-plans-backup.json&quot;;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(&quot;فایل پشتیبان دانلود شد&quot;);
+    });
+
+    document.getElementById(&quot;importJsonBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      document.getElementById(&quot;importFile&quot;).click();
+    });
+
+    document.getElementById(&quot;importFile&quot;).addEventListener(&quot;change&quot;, (e) =&gt; {
+      const file = e.target.files &amp;&amp; e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () =&gt; {
+        try {
+          const st = sanitizeStore(JSON.parse(reader.result));
+          if (!st) throw new Error(&quot;bad&quot;);
+          let firstId = null;
+          Object.keys(st.plans).forEach((k) =&gt; {
+            const id = newId();
+            store.plans[id] = st.plans[k];
+            if (!firstId) firstId = id;
+          });
+          store.currentId = firstId;
+          state = store.plans[firstId];
+          persist();
+          renderTable();
+          showToast(&quot;پشتیبان بازیابی شد&quot;);
+        } catch (_) {
+          showToast(&quot;فایل پشتیبان معتبر نیست&quot;);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = &quot;&quot;;
+    });
+
+    document.getElementById(&quot;printBtn&quot;).addEventListener(&quot;click&quot;, printReport);
+
+    document.getElementById(&quot;jpgBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; exportNode(document.querySelector(&quot;.container&quot;), &quot;jpg&quot;, state.productName));
+    document.getElementById(&quot;pdfBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; exportNode(document.querySelector(&quot;.container&quot;), &quot;pdf&quot;, state.productName));
+
+    const scaleSel = document.getElementById(&quot;printScaleSelect&quot;);
+    try {
+      const v = window.localStorage.getItem(&quot;formulation_print_scale&quot;);
+      if (v &amp;&amp; Array.from(scaleSel.options).some((o) =&gt; o.value === v)) scaleSel.value = v;
+    } catch (_) {}
+    scaleSel.addEventListener(&quot;change&quot;, () =&gt; {
+      try { window.localStorage.setItem(&quot;formulation_print_scale&quot;, scaleSel.value); } catch (_) {}
+    });
+
+    
+const H2C=&quot;https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js&quot;,JSPDF=&quot;https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js&quot;;
+function loadScript(u){return new Promise((ok,no)=&gt;{const e=document.createElement(&quot;script&quot;);e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+function saveBlob(b,n){const a=document.createElement(&quot;a&quot;);a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove()}
+async function exportNode(root,type,name){
+try{if(!window.html2canvas)await loadScript(H2C);if(type===&quot;pdf&quot;&amp;&amp;!window.jspdf)await loadScript(JSPDF)}catch(_){showToast(&quot;برای دانلود فایل، اتصال اینترنت لازم است&quot;);return}
+showToast(&quot;در حال ساخت فایل...&quot;);
+try{const cv=await html2canvas(root,{scale:2,backgroundColor:&quot;#ffffff&quot;,useCORS:true,scrollX:-window.scrollX,scrollY:-window.scrollY,ignoreElements:el=&gt;el.classList&amp;&amp;(el.classList.contains(&quot;toolbar&quot;)||el.classList.contains(&quot;warn&quot;)||el.classList.contains(&quot;bar&quot;)||el.classList.contains(&quot;toast&quot;))});
+const base=(String(name||&quot;&quot;).trim()||&quot;form&quot;).replace(/[\\\/:*?&quot;&lt;&gt;|]+/g,&quot;-&quot;);
+if(type===&quot;jpg&quot;){cv.toBlob(b=&gt;saveBlob(b,base+&quot;.jpg&quot;),&quot;image/jpeg&quot;,0.92)}
+else{const J=window.jspdf.jsPDF,w=cv.width,h=cv.height,pdf=new J({orientation:w&gt;h?&quot;l&quot;:&quot;p&quot;,unit:&quot;px&quot;,format:[w,h],hotfixes:[&quot;px_scaling&quot;]});pdf.addImage(cv.toDataURL(&quot;image/jpeg&quot;,0.92),&quot;JPEG&quot;,0,0,w,h);pdf.save(base+&quot;.pdf&quot;)}
+}catch(_){showToast(&quot;ساخت فایل ناموفق بود&quot;)}}
+
+const SYNC_FORM=&quot;prod&quot;,SYNC_KEYS=[&quot;planNumber&quot;, &quot;batchCount&quot;, &quot;date&quot;, &quot;productName&quot;, &quot;customerCode1&quot;, &quot;customerCode2&quot;, &quot;netWithdrawal&quot;],SYNC_ITEMS=true,SYNC_TOUCH=false,SYNC_RO=[];
+function syncPost(m){try{parent.postMessage(Object.assign({sync:1,src:SYNC_FORM},m),&quot;*&quot;)}catch(_){}}
+function syncSnap(){const f={};SYNC_KEYS.forEach(k=&gt;f[k]=state[k]??&quot;&quot;);if(SYNC_ITEMS)f.items=state.items.map(i=&gt;({id:i.id,name:i.name,phr:i.phr}));return f}
+let syncMute=false,syncLastJob=state.job,syncLastSnap=JSON.stringify(syncSnap());
+function syncOut(){if(syncMute)return;const s=syncSnap(),j=JSON.stringify(s);if(state.job!==syncLastJob||j!==syncLastSnap){syncLastJob=state.job;syncLastSnap=j;syncPost({type:&quot;fields&quot;,job:state.job,fields:s})}}
+function saveState(){saveState_orig();if(SYNC_TOUCH)syncPost({type:&quot;touch&quot;});syncOut()}
+function renderTable(){renderTable_orig();syncOut()}
+window.addEventListener(&quot;message&quot;,e=&gt;{const m=e.data;if(!m||!m.sync||m.src===SYNC_FORM)return;
+if(m.type===&quot;touch&quot;){return}
+if(m.type!==&quot;fields&quot;||!m.job)return;
+const BAG=store.plans;let id=Object.keys(BAG).find(k=&gt;BAG[k].job===m.job);
+if(!id){id=newId();const b=blankState();b.job=m.job;BAG[id]=b}
+store.currentId=id;state=BAG[id];const f=m.fields||{};
+SYNC_KEYS.concat(SYNC_RO).forEach(k=&gt;{if(k in f)state[k]=f[k]});
+if(SYNC_ITEMS&amp;&amp;Array.isArray(f.items)){const old=state.items;state.items=f.items.map(x=&gt;({id:x.id,name:x.name,phr:x.phr,price:(old.find(y=&gt;y.id===x.id)||{}).price||&quot;&quot;}))}
+syncMute=true;syncLastJob=state.job;syncLastSnap=JSON.stringify(syncSnap());
+saveState_orig();renderTable_orig();syncMute=false;if(SYNC_TOUCH)syncPost({type:&quot;touch&quot;})});
+
+    showStorageWarn();
+    renderTable();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div><div class="tp" id="p-price"><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fa&quot; dir=&quot;rtl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;قیمت و فروش&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --sale-color: #7c3aed;
+      --success: #059669;
+      --danger: #dc2626;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 14px 48px;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; border: 2px solid #334155; padding: 16px; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+
+    .toolbar select {
+      min-width: 240px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .scale-label { font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .toolbar select#printScaleSelect { min-width: 90px; }
+
+    .warn {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .warn[hidden] { display: none; }
+    .warn.danger { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+
+    .form-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; }
+
+    h1 { margin: 0; font-size: 2.4rem; font-weight: 800; text-align: right; }
+
+    .product-wrap { display: inline-flex; flex-direction: column; gap: 4px; align-items: center; min-width: 360px; }
+    .product-wrap label { font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+
+    input#productNameInput {
+      font-size: 1.8rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-color: #94a3b8;
+      color: #0f172a;
+      direction: ltr;
+      text-align: center;
+      width: 100%;
+    }
+
+    .top-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      flex-wrap: wrap;
+    }
+
+    .meta-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .meta-group.stack { flex-direction: column; }
+
+    .meta-field { display: flex; flex-direction: column; gap: 4px; min-width: 260px; }
+    .meta-field label { font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+
+    .code-pair { display: flex; flex-direction: column; gap: 8px; }
+    .code-pair input { min-width: 220px; text-align: center; font-weight: 700; font-size: 1.5rem; }
+
+    input#dateInput, input#planNumberInput {
+      direction: rtl;
+      text-align: right;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger { background: transparent; color: var(--danger); padding: 6px 10px; font-size: 1rem; }
+    .btn-danger:hover { background: #fef2f2; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-label { font-size: 1rem; color: var(--muted); font-weight: 600; }
+
+    .kpi-sub-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+    .kpi-sub-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 3px; }
+
+    .kpi-value { font-size: 1.95rem; font-weight: 700; color: var(--primary); overflow-wrap: anywhere; }
+    .kpi-value.sale-price { color: var(--sale-color); }
+    .kpi-value.profit-positive { color: var(--success); }
+    .kpi-value.profit-negative { color: var(--danger); }
+
+    .manual-input { font-size: 1.55rem !important; font-weight: 700; padding: 6px 9px !important; background: #fff !important; }
+
+    .pct-input-wrap { display: flex; align-items: center; gap: 6px; }
+    .pct-input-wrap input { font-size: 1.7rem; font-weight: 700; padding: 6px 10px; }
+    .pct-symbol { font-weight: 700; color: var(--muted); font-size: 1.5rem; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title { margin: 0 0 14px; font-size: 1.15rem; }
+
+    input, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 1.25rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    textarea { resize: vertical; min-height: 90px; font-size: 1.1rem; }
+
+    input[data-field=&quot;name&quot;] { min-width: 260px; padding: 11px 13px; font-size: 1.5rem; font-weight: 600; }
+    input[data-field=&quot;phr&quot;], input[data-field=&quot;price&quot;] { font-weight: 700; font-size: 1.5rem; }
+
+    input#batchCountInput {
+      border-color: #93c5fd;
+      background: #eff6ff;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    input.invalid { border-color: var(--danger) !important; background: #fef2f2 !important; }
+
+    input:focus, textarea:focus { outline: 2px solid rgba(37, 99, 235, 0.25); border-color: var(--primary); }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; min-width: 1200px; }
+
+    th, td { padding: 10px 8px; border: 1px solid var(--border); text-align: right; vertical-align: middle; }
+
+    th.col-name, td.col-name { width: 28%; min-width: 280px; }
+    th.col-phr { width: 145px; }
+    th.col-batch { width: 130px; text-align: center; }
+    th.col-cons { width: 165px; }
+    th.col-price { width: 215px; }
+    th.col-pct { width: 230px; }
+    th.col-cpct { width: 110px; }
+    th.col-row { width: 65px; text-align: center; }
+    td.row-num { text-align: center; }
+    th.col-del { width: 60px; }
+
+    th { font-size: 1rem; color: var(--text); font-weight: 700; background: #f1f5f9; }
+
+    tfoot td { background: #f1f5f9; font-weight: 700; color: var(--text); font-size: 1.05rem; }
+
+    .num-out { font-weight: 700; font-size: 1.5rem; white-space: nowrap; }
+
+    .post-table-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+      align-items: stretch;
+    }
+
+    .sub-section-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .sub-section-row label { font-weight: 600; font-size: 1.05rem; }
+    .sub-section-row input { max-width: 210px; text-align: left; font-weight: 700; font-size: 1.5rem; }
+
+    .diff-display { font-size: 1.4rem; font-weight: 700; direction: rtl; }
+    .diff-positive { color: var(--success); }
+    .diff-negative { color: var(--danger); }
+
+    .notes-panel { margin-bottom: 0; padding: 12px; display: flex; flex-direction: column; }
+    .notes-panel textarea { flex: 1; }
+
+    .print-meta { display: none; text-align: right; font-size: 0.9rem; color: var(--text); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 720px) {
+      .post-table-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ================= PRINT: single A4 page ================= */
+    @page { size: A4 portrait; margin: 6mm; }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body { width: 100%; }
+
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 12px !important;
+        line-height: 1.3 !important;
+        color: #000 !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        border: 2px solid #000 !important;
+        padding: 2mm !important;
+      }
+
+      .container, .container * { color: #000 !important; }
+
+      .toolbar, .warn, .toast,
+      th:last-child, td:last-child { display: none !important; }
+
+      .print-meta { display: block !important; font-size: 10.5px !important; margin-top: 6px !important; }
+
+      .form-head { margin-bottom: 6px !important; gap: 8px !important; flex-wrap: nowrap !important; }
+      h1 { font-size: 26px !important; margin: 0 !important; }
+      .product-wrap { min-width: 0 !important; }
+      .product-wrap label { font-size: 10px !important; color: #000 !important; }
+      input#productNameInput { font-size: 21px !important; padding: 1px 4px !important; width: 340px !important; }
+
+      .top-meta-bar {
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+        padding: 5px 9px !important;
+        margin-bottom: 7px !important;
+        border: 1.5px solid #000 !important;
+        border-radius: 6px !important;
+      }
+      .meta-group { gap: 6px !important; }
+      .meta-field { min-width: 0 !important; gap: 1px !important; }
+      .meta-field label { font-size: 10.5px !important; color: #000 !important; }
+      input#dateInput, input#planNumberInput { font-size: 17px !important; width: 150px !important; }
+      .code-pair { gap: 3px !important; }
+      .code-pair input { min-width: 0 !important; width: 150px !important; font-size: 17px !important; border: 1px solid #000 !important; }
+
+      .kpi-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; margin-bottom: 7px !important; }
+      .kpi-card { padding: 5px 7px !important; gap: 4px !important; border: 1.5px solid #000 !important; border-radius: 6px !important; }
+      .kpi-label { font-size: 10.5px !important; color: #000 !important; }
+      .kpi-sub-box { padding: 2px 5px !important; border: 1px solid #000 !important; border-radius: 4px !important; background: #fff !important; }
+      .kpi-sub-title { font-size: 9.5px !important; color: #000 !important; margin-bottom: 0 !important; }
+      .kpi-sub-box.auto-box { background: #e5e7eb !important; }
+      .kpi-value { font-size: 18px !important; }
+      .manual-input, .pct-input-wrap input { font-size: 16.5px !important; padding: 1px 3px !important; }
+      .pct-symbol { font-size: 16px !important; color: #000 !important; }
+
+      .panel { padding: 6px 8px !important; margin-bottom: 7px !important; border: 1.5px solid #000 !important; border-radius: 6px !important; }
+      .panel-title { font-size: 12px !important; margin: 0 0 4px !important; }
+
+      .table-wrap { overflow: visible !important; }
+      table { min-width: 0 !important; width: 100% !important; border: 1.5px solid #000 !important; }
+      th, td { padding: 3px 5px !important; font-size: 13px !important; border: 1px solid #000 !important; }
+      th { background: #d1d5db !important; color: #000 !important; font-size: 12.5px !important; font-weight: 800 !important; }
+      tfoot td { background: #e5e7eb !important; border-top: 2px solid #000 !important; font-size: 12px !important; }
+      th.col-name, td.col-name { width: 19% !important; min-width: 0 !important; }
+      th.col-row { width: 5% !important; }
+      th.col-phr { width: 10% !important; }
+      th.col-batch { width: 8% !important; }
+      th.col-cons { width: 12% !important; }
+      th.col-price { width: 15% !important; }
+      th.col-pct { width: 22% !important; }
+      th.col-cpct { width: 9% !important; }
+      .num-out { font-size: 16px !important; }
+      td.row-num { font-size: 14px !important; }
+
+      input, textarea {
+        border: none !important;
+        padding: 0 3px !important;
+        background: transparent !important;
+        font-size: 14px !important;
+        color: #000 !important;
+        min-height: 0 !important;
+      }
+      input.invalid { background: transparent !important; border: none !important; }
+      input[data-field=&quot;name&quot;] { min-width: 0 !important; padding: 0 3px !important; font-size: 17.5px !important; font-weight: 600 !important; }
+      input[data-field=&quot;phr&quot;], input[data-field=&quot;price&quot;], input#batchCountInput { font-size: 17.5px !important; font-weight: 700 !important; }
+      input#batchCountInput { background: transparent !important; color: #000 !important; }
+
+      textarea { min-height: 110px !important; resize: none !important; overflow: visible !important; font-size: 13px !important; }
+
+      .post-table-grid { grid-template-columns: 1fr !important; gap: 8px !important; margin-top: 6px !important; }
+      .sub-section-row { padding: 3px 6px !important; margin-bottom: 4px !important; border: 1px solid #000 !important; border-radius: 4px !important; background: #fff !important; }
+      .sub-section-row label { font-size: 11.5px !important; }
+      .sub-section-row input { max-width: 130px !important; font-size: 17.5px !important; }
+      .diff-display { font-size: 14px !important; }
+      .notes-panel { padding: 5px 7px !important; }
+    }
+  
+.sec{border:2px solid;border-radius:14px;margin:0 0 18px;overflow:hidden}
+.sec-title{margin:0;padding:9px 16px;font-size:1.25rem;font-weight:800;color:#fff}
+.sec-body{padding:14px}
+.sec-price{border-color:#2563eb;background:#eff6ff}.sec-price .sec-title{background:#2563eb}
+.sec-sale{border-color:#15803d;background:#f0fdf4}.sec-sale .sec-title{background:#15803d}
+.sec .kpi-grid{margin-bottom:0}.sec .kpi-grid + .kpi-grid{margin-top:14px}
+.kpi-grid.g2{grid-template-columns:repeat(2,1fr)}.kpi-grid.g3{grid-template-columns:repeat(3,1fr)}
+.kpi-value.diff-pos{color:#dc2626}.kpi-value.diff-neg{color:#16a34a}
+@media(max-width:720px){.kpi-grid.g2,.kpi-grid.g3{grid-template-columns:1fr}}
+@media print{
+.kpi-grid.g2{grid-template-columns:repeat(2,1fr)!important}.kpi-grid.g3{grid-template-columns:repeat(3,1fr)!important}
+.sec{border:1.5px solid #000!important;border-radius:6px!important;margin:0 0 6px!important;background:#fff!important}
+.sec-title{font-size:12.5px!important;padding:2px 8px!important;background:#d1d5db!important;color:#000!important}
+.sec-sale .sec-title{background:#000!important;color:#fff!important}
+.sec-body{padding:5px 6px!important}
+.sec .kpi-grid{margin-bottom:0!important}.sec .kpi-grid + .kpi-grid{margin-top:5px!important}
+.meta-group.stack{flex-direction:row!important;gap:10px!important}
+th,td{padding:2px 4px!important}
+input[data-field=&quot;name&quot;],input[data-field=&quot;phr&quot;],input[data-field=&quot;price&quot;],input#batchCountInput{font-size:15px!important}
+.num-out{font-size:14px!important}td.row-num{font-size:12px!important}
+textarea{min-height:38px!important}.panel{margin-bottom:6px!important}
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class=&quot;container&quot;&gt;
+
+    &lt;div class=&quot;toolbar&quot;&gt;
+      &lt;select id=&quot;planSelect&quot; title=&quot;برنامه‌های ذخیره‌شده&quot;&gt;&lt;/select&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;newPlanBtn&quot;&gt;+ برنامه جدید&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;deletePlanBtn&quot;&gt;حذف این برنامه&lt;/button&gt;
+      &lt;button class=&quot;btn-primary&quot; id=&quot;addRowBtn&quot;&gt;+ افزودن ماده&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;printBtn&quot;&gt;چاپ گزارش&lt;/button&gt;
+      &lt;label class=&quot;scale-label&quot;&gt;مقیاس چاپ:
+        &lt;select id=&quot;printScaleSelect&quot;&gt;
+          &lt;option value=&quot;100&quot;&gt;۱۰۰٪&lt;/option&gt;
+          &lt;option value=&quot;95&quot; selected&gt;۹۵٪&lt;/option&gt;
+          &lt;option value=&quot;90&quot;&gt;۹۰٪&lt;/option&gt;
+          &lt;option value=&quot;85&quot;&gt;۸۵٪&lt;/option&gt;
+          &lt;option value=&quot;80&quot;&gt;۸۰٪&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/label&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;jpgBtn&quot;&gt;دانلود JPEG&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;pdfBtn&quot;&gt;دانلود PDF&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;exportJsonBtn&quot;&gt;پشتیبان‌گیری (JSON)&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;importJsonBtn&quot;&gt;بازیابی پشتیبان&lt;/button&gt;
+      &lt;button class=&quot;btn-outline&quot; id=&quot;resetBtn&quot;&gt;پاک کردن فرم&lt;/button&gt;
+      &lt;input type=&quot;file&quot; id=&quot;importFile&quot; accept=&quot;application/json,.json&quot; style=&quot;display:none; width:auto;&quot; /&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;warn&quot; id=&quot;storageWarn&quot; hidden&gt;هشدار: ذخیره‌سازی مرورگر در دسترس نیست. اطلاعات با بستن یا رفرش صفحه از بین می‌رود. به‌طور مرتب «پشتیبان‌گیری (JSON)» بگیرید.&lt;/div&gt;
+    &lt;div class=&quot;warn danger&quot; id=&quot;invalidWarn&quot; hidden&gt;بعضی مقادیر نامعتبر هستند (کادر قرمز) و در محاسبات صفر حساب می‌شوند.&lt;/div&gt;
+
+    &lt;header class=&quot;form-head&quot;&gt;
+      &lt;h1&gt;قیمت و فروش&lt;/h1&gt;
+      &lt;div class=&quot;product-wrap&quot;&gt;
+        &lt;label for=&quot;productNameInput&quot;&gt;نام / کد کالا&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;productNameInput&quot; /&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;div class=&quot;top-meta-bar&quot;&gt;
+      &lt;div class=&quot;meta-group stack&quot;&gt;
+        &lt;div class=&quot;meta-field&quot;&gt;
+          &lt;label for=&quot;dateInput&quot;&gt;تاریخ&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;dateInput&quot; maxlength=&quot;12&quot; /&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;meta-field&quot;&gt;
+          &lt;label for=&quot;planNumberInput&quot;&gt;شماره برنامه&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;planNumberInput&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;meta-group&quot;&gt;
+        &lt;div class=&quot;meta-field&quot;&gt;
+          &lt;label&gt;کد مشتری&lt;/label&gt;
+          &lt;div class=&quot;code-pair&quot;&gt;
+            &lt;input type=&quot;text&quot; id=&quot;customerCode1Input&quot; /&gt;
+            &lt;input type=&quot;text&quot; id=&quot;customerCode2Input&quot; /&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;section class=&quot;panel&quot;&gt;
+      &lt;h2 class=&quot;panel-title&quot;&gt;جدول اجزای فرمولاسیون&lt;/h2&gt;
+      &lt;div class=&quot;table-wrap&quot;&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th class=&quot;col-row&quot;&gt;ردیف&lt;/th&gt;
+              &lt;th class=&quot;col-name&quot;&gt;کد / نام ماده اولیه&lt;/th&gt;
+              &lt;th class=&quot;col-phr&quot;&gt;مقدار فرمول (کیلوگرم)&lt;/th&gt;
+              &lt;th class=&quot;col-batch&quot;&gt;تعداد بچ&lt;/th&gt;
+              &lt;th class=&quot;col-cons&quot;&gt;مواد مصرفی (کیلوگرم)&lt;/th&gt;
+              &lt;th class=&quot;col-price&quot;&gt;قیمت هر کیلو (ریال)&lt;/th&gt;
+              &lt;th class=&quot;col-pct&quot;&gt;جمع قیمت (ریال)&lt;/th&gt;
+              &lt;th class=&quot;col-cpct&quot;&gt;درصد هزینه‌ای&lt;/th&gt;
+              &lt;th class=&quot;col-del&quot;&gt;حذف&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody id=&quot;rowsBody&quot;&gt;&lt;/tbody&gt;
+          &lt;tfoot&gt;
+            &lt;tr&gt;
+              &lt;td colspan=&quot;2&quot;&gt;جمع کل&lt;/td&gt;
+              &lt;td class=&quot;num-out&quot; id=&quot;footerTotalPhrOut&quot;&gt;۰&lt;/td&gt;
+              &lt;td&gt;&lt;/td&gt;
+              &lt;td class=&quot;num-out&quot; id=&quot;totalConsumedOut&quot;&gt;۰&lt;/td&gt;
+              &lt;td&gt;—&lt;/td&gt;
+              &lt;td class=&quot;num-out&quot; id=&quot;footerTotalPriceOut&quot;&gt;۰&lt;/td&gt;
+              &lt;td class=&quot;num-out&quot; id=&quot;footerCostPctOut&quot;&gt;—&lt;/td&gt;
+              &lt;td&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tfoot&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+
+      &lt;/section&gt;
+&lt;section class=&quot;sec sec-price&quot;&gt;&lt;h2 class=&quot;sec-title&quot;&gt;اطلاعات قیمت گذاری&lt;/h2&gt;&lt;div class=&quot;sec-body&quot;&gt;&lt;div class=&quot;kpi-grid&quot;&gt;
+      &lt;div class=&quot;kpi-card&quot;&gt;
+        &lt;div class=&quot;kpi-label&quot;&gt;درصد سود / افزایش روی تمام‌شده&lt;/div&gt;
+        &lt;div class=&quot;kpi-sub-box&quot;&gt;
+          &lt;div class=&quot;pct-input-wrap&quot;&gt;
+            &lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; id=&quot;markupPctInput&quot; /&gt;
+            &lt;span class=&quot;pct-symbol&quot;&gt;٪&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;kpi-card&quot;&gt;
+        &lt;div class=&quot;kpi-label&quot;&gt;قیمت تمام‌شده (هر کیلوگرم - ریال)&lt;/div&gt;
+        &lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;
+          &lt;div class=&quot;kpi-sub-title&quot;&gt;محاسبه خودکار:&lt;/div&gt;
+          &lt;div class=&quot;kpi-value&quot; id=&quot;autoFinalCostOut&quot;&gt;۰&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;kpi-sub-box&quot;&gt;
+          &lt;div class=&quot;kpi-sub-title&quot;&gt;ثبت دستی (مستقل):&lt;/div&gt;
+          &lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; id=&quot;manualFinalCostInput&quot; class=&quot;manual-input&quot; style=&quot;color: var(--primary);&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;kpi-card&quot;&gt;
+        &lt;div class=&quot;kpi-label&quot;&gt;قیمت فروش (هر کیلوگرم - ریال)&lt;/div&gt;
+        &lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;
+          &lt;div class=&quot;kpi-sub-title&quot;&gt;محاسبه خودکار:&lt;/div&gt;
+          &lt;div class=&quot;kpi-value sale-price&quot; id=&quot;autoSalePriceOut&quot;&gt;۰&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;kpi-sub-box&quot;&gt;
+          &lt;div class=&quot;kpi-sub-title&quot;&gt;ثبت دستی (مستقل):&lt;/div&gt;
+          &lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; id=&quot;manualSalePriceInput&quot; class=&quot;manual-input&quot; style=&quot;color: var(--sale-color);&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;kpi-card&quot;&gt;
+        &lt;div class=&quot;kpi-label&quot;&gt;سود (هر کیلوگرم - ریال)&lt;/div&gt;
+        &lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;
+          &lt;div class=&quot;kpi-sub-title&quot;&gt;محاسبه خودکار:&lt;/div&gt;
+          &lt;div class=&quot;kpi-value profit-positive&quot; id=&quot;autoProfitOut&quot;&gt;۰&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;kpi-sub-box&quot;&gt;
+          &lt;div class=&quot;kpi-sub-title&quot;&gt;ثبت دستی (مستقل):&lt;/div&gt;
+          &lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; id=&quot;manualProfitInput&quot; class=&quot;manual-input&quot; style=&quot;color: var(--success);&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;/div&gt;&lt;/section&gt;
+&lt;section class=&quot;sec sec-sale&quot;&gt;&lt;h2 class=&quot;sec-title&quot;&gt;اطلاعات فروش&lt;/h2&gt;&lt;div class=&quot;sec-body&quot;&gt;
+&lt;div class=&quot;kpi-grid g2&quot;&gt;&lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;وزن تحویل (کیلوگرم)&lt;/div&gt;&lt;div class=&quot;kpi-sub-box&quot;&gt;&lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; id=&quot;deliverInput&quot; class=&quot;manual-input&quot;/&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;اختلاف وزن تحویل با وزن تولید (کیلوگرم)&lt;/div&gt;&lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;وزن تحویل − وزن برداشت خالص (از فرم تولید):&lt;/div&gt;&lt;div class=&quot;kpi-value&quot; id=&quot;weightDiffOut&quot;&gt;—&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;kpi-sub-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;وزن برداشت خالص (از فرم تولید):&lt;/div&gt;&lt;div class=&quot;kpi-value&quot; id=&quot;netWithdrawOut&quot; style=&quot;color:var(--text)&quot;&gt;—&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kpi-grid g3&quot;&gt;
+&lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;جمع کل تمام‌شده (وزن تحویل × تمام‌شده هر کیلو)&lt;/div&gt;
+&lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;بر اساس مقدار خودکار:&lt;/div&gt;&lt;div class=&quot;kpi-value &quot; id=&quot;aTC&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kpi-sub-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;بر اساس ثبت دستی:&lt;/div&gt;&lt;div class=&quot;kpi-value &quot; id=&quot;mTC&quot;&gt;—&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;جمع کل فروش (وزن تحویل × فروش هر کیلو)&lt;/div&gt;
+&lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;بر اساس مقدار خودکار:&lt;/div&gt;&lt;div class=&quot;kpi-value sale-price&quot; id=&quot;aTS&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kpi-sub-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;بر اساس ثبت دستی:&lt;/div&gt;&lt;div class=&quot;kpi-value sale-price&quot; id=&quot;mTS&quot;&gt;—&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kpi-card&quot;&gt;&lt;div class=&quot;kpi-label&quot;&gt;سود کل (سود هر کیلو × وزن تحویل)&lt;/div&gt;
+&lt;div class=&quot;kpi-sub-box auto-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;بر اساس مقدار خودکار:&lt;/div&gt;&lt;div class=&quot;kpi-value profit-positive&quot; id=&quot;aTP&quot;&gt;—&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;kpi-sub-box&quot;&gt;&lt;div class=&quot;kpi-sub-title&quot;&gt;بر اساس ثبت دستی:&lt;/div&gt;&lt;div class=&quot;kpi-value profit-positive&quot; id=&quot;mTP&quot;&gt;—&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;div class=&quot;post-table-grid&quot;&gt;
+        &lt;section class=&quot;panel notes-panel&quot;&gt;
+          &lt;h2 class=&quot;panel-title&quot; style=&quot;margin-bottom: 8px; font-size: 1rem;&quot;&gt;توضیحات&lt;/h2&gt;
+          &lt;textarea id=&quot;notesInput&quot;&gt;&lt;/textarea&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+    &lt;div class=&quot;print-meta&quot; id=&quot;printMeta&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;toast&quot; id=&quot;toast&quot;&gt;&lt;/div&gt;
+
+  &lt;script&gt;
+    const STORAGE_KEY = &quot;pricing_plans_v1&quot;;
+    const OLD_KEY = &quot;pricing_plans_v1_old&quot;;
+    const PALETTE = [&quot;#2563eb&quot;, &quot;#059669&quot;, &quot;#d97706&quot;, &quot;#7c3aed&quot;, &quot;#db2777&quot;, &quot;#0891b2&quot;, &quot;#4f46e5&quot;, &quot;#65a30d&quot;];
+    const PERSIAN_DIGITS = [&quot;۰&quot;, &quot;۱&quot;, &quot;۲&quot;, &quot;۳&quot;, &quot;۴&quot;, &quot;۵&quot;, &quot;۶&quot;, &quot;۷&quot;, &quot;۸&quot;, &quot;۹&quot;];
+    const NUMERIC_IDS = [&quot;markupPctInput&quot;, &quot;manualFinalCostInput&quot;, &quot;manualSalePriceInput&quot;, &quot;manualProfitInput&quot;, &quot;deliverInput&quot;];
+
+    function toPersianDigits(str) {
+      return String(str ?? &quot;&quot;).replace(/\d/g, (d) =&gt; PERSIAN_DIGITS[Number(d)]);
+    }
+
+    // Also converts the Persian decimal separator (٫) to &quot;.&quot;
+    function toEnglishDigits(str) {
+      return String(str ?? &quot;&quot;)
+        .replace(/[۰-۹]/g, (d) =&gt; String(&quot;۰۱۲۳۴۵۶۷۸۹&quot;.indexOf(d)))
+        .replace(/[٠-٩]/g, (d) =&gt; String(&quot;٠١٢٣٤٥٦٧٨٩&quot;.indexOf(d)))
+        .replace(/٫/g, &quot;.&quot;);
+    }
+
+    function parseNumericValue(val) {
+      if (val === &quot;&quot; || val === null || val === undefined) return NaN;
+      const cleaned = toEnglishDigits(val).replace(/,/g, &quot;&quot;).replace(/٬/g, &quot;&quot;).trim();
+      if (cleaned === &quot;&quot; || cleaned === &quot;-&quot; || cleaned === &quot;.&quot;) return NaN;
+      const num = Number(cleaned);
+      return Number.isFinite(num) ? num : NaN;
+    }
+
+    // A non-empty value that cannot be read as a number
+    function isInvalid(str) {
+      const s = toEnglishDigits(str).replace(/,/g, &quot;&quot;).replace(/٬/g, &quot;&quot;).trim();
+      if (s === &quot;&quot; || s === &quot;-&quot; || s === &quot;.&quot; || s === &quot;-.&quot;) return false;
+      return !Number.isFinite(Number(s));
+    }
+
+    function formatPriceInput(val, allowNeg = false) {
+      const eng = toEnglishDigits(val);
+      const isNeg = allowNeg &amp;&amp; eng.trim().startsWith(&quot;-&quot;);
+      const rawDigits = eng.replace(/[^\d.]/g, &quot;&quot;);
+      if (!rawDigits) return isNeg ? &quot;-&quot; : &quot;&quot;;
+      const parts = rawDigits.split(&quot;.&quot;);
+      const intPart = parts[0].replace(/^0+(?=\d)/, &quot;&quot;);
+      const withCommas = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, &quot;,&quot;);
+      let result = (isNeg ? &quot;-&quot; : &quot;&quot;) + withCommas;
+      if (parts.length &gt; 1) result += &quot;.&quot; + parts[1];
+      return toPersianDigits(result);
+    }
+
+    function formatDecimalPersian(val, allowNeg = false) {
+      const eng = toEnglishDigits(val);
+      const neg = allowNeg &amp;&amp; eng.trim().startsWith(&quot;-&quot;);
+      return toPersianDigits((neg ? &quot;-&quot; : &quot;&quot;) + eng.replace(/[^0-9.]/g, &quot;&quot;));
+    }
+
+    // Reformat an input&#x27;s value while keeping the caret in the right place
+    function applyFormat(el, formatter) {
+      const old = el.value;
+      const pos = el.selectionStart;
+      const nv = formatter(old);
+      if (nv === old) return nv;
+      el.value = nv;
+      let np;
+      if (pos === null || pos &gt;= old.length) {
+        np = nv.length;
+      } else if (old.length === nv.length) {
+        np = pos;
+      } else {
+        const isSig = (c) =&gt; /[0-9۰-۹٠-٩.٫\-]/.test(c);
+        let before = 0;
+        for (let i = 0; i &lt; pos; i++) if (isSig(old[i])) before++;
+        if (before === 0) {
+          np = 0;
+        } else {
+          let count = 0;
+          np = nv.length;
+          for (let i = 0; i &lt; nv.length; i++) {
+            if (isSig(nv[i])) count++;
+            if (count === before) { np = i + 1; break; }
+          }
+        }
+      }
+      try { el.setSelectionRange(np, np); } catch (_) {}
+      return nv;
+    }
+
+    const DEFAULT_DATA = {
+      date: &quot;&quot;,
+      planNumber: &quot;&quot;,
+      productName: &quot;&quot;,
+      customerCode1: &quot;&quot;,
+      customerCode2: &quot;&quot;,
+      markupPct: &quot;&quot;,
+      batchCount: &quot;&quot;,
+      netWithdrawal: &quot;&quot;,
+      manualFinalCost: &quot;&quot;,
+      manualSalePrice: &quot;&quot;,
+      manualProfit: &quot;&quot;,
+      wasteAmount: &quot;&quot;,
+      bagCount: &quot;&quot;,
+      notes: &quot;&quot;,
+      withdrawW: &quot;&quot;,
+      deliveredW: &quot;&quot;,
+      items: [
+        { id: &quot;item-1&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-2&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-3&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-4&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-5&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-6&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-7&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-8&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-9&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-10&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-11&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-12&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-13&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-14&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-15&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; },
+        { id: &quot;item-16&quot;, name: &quot;&quot;, phr: &quot;&quot;, price: &quot;&quot; }
+      ]
+    };
+
+    function newJob() { return &quot;job-&quot; + Date.now() + &quot;-&quot; + Math.random().toString(36).slice(2, 7); }
+    function blankState() { const b = JSON.parse(JSON.stringify(DEFAULT_DATA)); b.job = newJob(); return b; }
+    function newId() { return &quot;plan-&quot; + Date.now() + &quot;-&quot; + Math.random().toString(36).slice(2, 6); }
+
+    function normalizeParsedState(p) {
+      if (p &amp;&amp; Array.isArray(p.items) &amp;&amp; p.items.length &gt; 0) {
+        return {
+          job: p.job || newJob(),
+          date: migrateDate(p.date ?? &quot;&quot;),
+          planNumber: p.planNumber ?? &quot;&quot;,
+          productName: p.productName ?? &quot;&quot;,
+          customerCode1: p.customerCode1 ?? p.customerCode ?? &quot;&quot;,
+          customerCode2: p.customerCode2 ?? &quot;&quot;,
+          markupPct: p.markupPct ?? &quot;&quot;,
+          batchCount: p.batchCount ?? &quot;&quot;,
+          netWithdrawal: p.netWithdrawal ?? &quot;&quot;,
+          manualFinalCost: p.manualFinalCost ?? &quot;&quot;,
+          manualSalePrice: p.manualSalePrice ?? &quot;&quot;,
+          manualProfit: p.manualProfit ?? &quot;&quot;,
+          wasteAmount: p.wasteAmount ?? &quot;&quot;,
+          bagCount: p.bagCount ?? &quot;&quot;,
+          notes: p.notes ?? &quot;&quot;,
+          withdrawW: p.withdrawW ?? &quot;&quot;,
+          deliveredW: p.deliveredW ?? &quot;&quot;,
+          items: p.items.map((it) =&gt; ({
+            id: it.id || (&quot;item-&quot; + Math.random().toString(36).slice(2, 8)),
+            name: (it.name === &quot;ماده جدید&quot; &amp;&amp; !it.phr &amp;&amp; !it.price) ? &quot;&quot; : (it.name ?? &quot;&quot;),
+            phr: it.phr ?? &quot;&quot;,
+            price: it.price ?? &quot;&quot;
+          }))
+        };
+      }
+      return null;
+    }
+
+    function sanitizeStore(p) {
+      if (!p || typeof p.plans !== &quot;object&quot; || !p.plans) return null;
+      const plans = {};
+      Object.keys(p.plans).forEach((k) =&gt; {
+        const n = normalizeParsedState(p.plans[k]);
+        if (n) plans[k] = n;
+      });
+      const ids = Object.keys(plans);
+      if (!ids.length) return null;
+      return { currentId: plans[p.currentId] ? p.currentId : ids[0], plans };
+    }
+
+    function testStorage() {
+      try {
+        const k = &quot;__t&quot;;
+        window.localStorage.setItem(k, &quot;1&quot;);
+        window.localStorage.removeItem(k);
+        return true;
+      } catch (_) { return false; }
+    }
+
+    let storageOK = testStorage();
+
+    function loadStore() {
+      if (storageOK) {
+        try {
+          const s = window.localStorage.getItem(STORAGE_KEY);
+          if (s) {
+            const st = sanitizeStore(JSON.parse(s));
+            if (st) return st;
+          }
+          const old = window.localStorage.getItem(OLD_KEY);
+          if (old) {
+            const n = normalizeParsedState(JSON.parse(old));
+            if (n) {
+              const id = newId();
+              return { currentId: id, plans: { [id]: n } };
+            }
+          }
+        } catch (_) {}
+      }
+      const id = newId();
+      return { currentId: id, plans: { [id]: blankState() } };
+    }
+
+    let store = loadStore();
+    let state = store.plans[store.currentId];
+
+    function persist() {
+      if (!storageOK) { showStorageWarn(); return; }
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (_) {
+        storageOK = false;
+        showStorageWarn();
+      }
+    }
+
+    function showStorageWarn() {
+      document.getElementById(&quot;storageWarn&quot;).hidden = storageOK;
+    }
+
+    function saveState_orig() {
+      store.plans[store.currentId] = state;
+      persist();
+      renderPlanSelect();
+    }
+
+    function planLabel(p) {
+      return `${p.planNumber || &quot;بدون شماره&quot;} | ${p.productName || &quot;بدون نام&quot;} | ${p.date || &quot;بدون تاریخ&quot;}`;
+    }
+
+    function renderPlanSelect() {
+      const sel = document.getElementById(&quot;planSelect&quot;);
+      sel.innerHTML = &quot;&quot;;
+      Object.keys(store.plans).forEach((id) =&gt; {
+        const o = document.createElement(&quot;option&quot;);
+        o.value = id;
+        o.textContent = planLabel(store.plans[id]);
+        if (id === store.currentId) o.selected = true;
+        sel.appendChild(o);
+      });
+    }
+
+    function fmt(num, decimals = 0) {
+      if (!Number.isFinite(num)) return &quot;۰&quot;;
+      const formatted = new Intl.NumberFormat(&quot;en-US&quot;, {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: decimals
+      }).format(num);
+      return toPersianDigits(formatted);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById(&quot;toast&quot;);
+      toast.textContent = msg;
+      toast.classList.add(&quot;show&quot;);
+      setTimeout(() =&gt; toast.classList.remove(&quot;show&quot;), 2200);
+    }
+
+    // Date: typed as day, month, year (e.g. 5 2 1405) and shown as year/month/day (1405/2/5)
+    function normalizeDate(raw) {
+      const eng = toEnglishDigits(raw).trim();
+      if (!eng) return &quot;&quot;;
+      const pad = (x) =&gt; (String(x).length === 1 ? &quot;0&quot; + x : String(x));
+      const out = (y, m, d) =&gt; toPersianDigits(`${y}/${pad(m)}/${pad(d)}`);
+      if (/[^\d]/.test(eng)) {
+        const parts = eng.split(/[^\d]+/).filter(Boolean);
+        if (parts.length !== 3) return toPersianDigits(parts.join(&quot;/&quot;));
+        if (parts[0].length === 4) return out(parts[0], parts[1], parts[2]);
+        if (parts[2].length !== 4) return toPersianDigits(parts.join(&quot;/&quot;));
+        return out(parts[2], parts[1], parts[0]);
+      }
+      const dg = eng.slice(0, 8);
+      if (dg.length &lt; 6) return toPersianDigits(dg);
+      const y = dg.slice(-4);
+      const pre = dg.slice(0, -4);
+      let d, m;
+      if (pre.length === 2) { d = pre[0]; m = pre[1]; }
+      else if (pre.length === 3) {
+        if (Number(pre.slice(0, 2)) &lt;= 31) { d = pre.slice(0, 2); m = pre[2]; }
+        else { d = pre[0]; m = pre.slice(1); }
+      } else { d = pre.slice(0, 2); m = pre.slice(2); }
+      return out(y, m, d);
+    }
+
+    // Older saved dates are converted to year/month/day on load
+    function migrateDate(v) { return normalizeDate(v); }
+
+    function computeMetrics() {
+      const totalPhr = state.items.reduce((sum, item) =&gt; {
+        const val = parseNumericValue(item.phr);
+        return sum + (Number.isFinite(val) ? Math.max(0, val) : 0);
+      }, 0);
+
+      const parsedBatch = parseNumericValue(state.batchCount);
+      const batchNum = Number.isFinite(parsedBatch) ? Math.max(0, parsedBatch) : 0;
+
+      let autoFinalCost = 0;
+      let totalConsumed = 0;
+      let grandTotalPrice = 0;
+
+      const rows = state.items.map((item, idx) =&gt; {
+        const parsedPhr = parseNumericValue(item.phr);
+        const phr = Number.isFinite(parsedPhr) ? Math.max(0, parsedPhr) : 0;
+        const consumed = batchNum * phr;
+        totalConsumed += consumed;
+
+        const parsedPrice = parseNumericValue(item.price);
+        const priceNum = Number.isFinite(parsedPrice) ? Math.max(0, parsedPrice) : 0;
+        const weightPct = totalPhr &gt; 0 ? (phr / totalPhr) * 100 : 0;
+        const costShare = totalPhr &gt; 0 ? (phr / totalPhr) * priceNum : 0;
+        autoFinalCost += costShare;
+        const totalPrice = consumed * priceNum;
+        grandTotalPrice += totalPrice;
+
+        return {
+          ...item,
+          phr,
+          phrDisplay: item.phr ?? &quot;&quot;,
+          consumed,
+          priceDisplay: item.price ?? &quot;&quot;,
+          priceNum,
+          weightPct,
+          costShare,
+          totalPrice,
+          color: PALETTE[idx % PALETTE.length]
+        };
+      });
+
+      rows.forEach((r) =&gt; { r.costPct = autoFinalCost &gt; 0 ? (r.costShare / autoFinalCost) * 100 : 0; });
+
+      const parsedPct = parseNumericValue(state.markupPct);
+      const pctNum = Number.isFinite(parsedPct) ? parsedPct : 0;
+
+      const autoSalePrice = autoFinalCost + (autoFinalCost * pctNum) / 100;
+      const autoProfit = autoSalePrice - autoFinalCost;
+
+      // No net withdrawal entered -&gt; no shortage/surplus (null)
+      const parsedNetW = parseNumericValue(state.netWithdrawal);
+      const diff = Number.isFinite(parsedNetW) ? parsedNetW - totalConsumed : null;
+
+      return { totalPhr, batchNum, totalConsumed, grandTotalPrice, autoFinalCost, pctNum, autoSalePrice, autoProfit, rows, diff };
+    }
+
+    function invClass(str) { return isInvalid(str) ? &quot; invalid&quot; : &quot;&quot;; }
+
+    // A row with no formula amount shows empty result cells instead of zeros
+    function rowTexts(it, total) {
+      if (Number.isNaN(parseNumericValue(it.phrDisplay))) return { cons: &quot;&quot;, tp: &quot;&quot;, cp: &quot;&quot; };
+      return { cons: fmt(it.consumed, 2), tp: fmt(it.totalPrice, 0), cp: costPctText(it, total) };
+    }
+
+    function costPctText(r, total) {
+      return total &gt; 0 ? `${fmt(r.costPct, 2)}٪` : &quot;—&quot;;
+    }
+
+    function refreshRowOutputs() {
+      const { rows, autoFinalCost } = computeMetrics();
+      document.querySelectorAll(&quot;#rowsBody tr&quot;).forEach((tr, i) =&gt; {
+        const it = rows[i];
+        if (!it) return;
+        const t = rowTexts(it, autoFinalCost);
+        tr.children[4].textContent = t.cons;
+        tr.children[6].textContent = t.tp;
+        tr.children[7].textContent = t.cp;
+      });
+    }
+
+    function renderTable_orig() {
+      const tbody = document.getElementById(&quot;rowsBody&quot;);
+      tbody.innerHTML = &quot;&quot;;
+
+      const setVal = (id, v) =&gt; {
+        const el = document.getElementById(id);
+        if (document.activeElement !== el) el.value = v;
+      };
+
+      setVal(&quot;markupPctInput&quot;, toPersianDigits(state.markupPct ?? &quot;&quot;));
+      setVal(&quot;deliverInput&quot;, toPersianDigits(state.deliveredW ?? &quot;&quot;));
+      setVal(&quot;manualFinalCostInput&quot;, toPersianDigits(state.manualFinalCost ?? &quot;&quot;));
+      setVal(&quot;manualSalePriceInput&quot;, toPersianDigits(state.manualSalePrice ?? &quot;&quot;));
+      setVal(&quot;manualProfitInput&quot;, toPersianDigits(state.manualProfit ?? &quot;&quot;));
+      setVal(&quot;dateInput&quot;, toPersianDigits(state.date ?? &quot;&quot;));
+      setVal(&quot;planNumberInput&quot;, toPersianDigits(state.planNumber ?? &quot;&quot;));
+      setVal(&quot;productNameInput&quot;, state.productName ?? &quot;&quot;);
+      setVal(&quot;customerCode1Input&quot;, toPersianDigits(state.customerCode1 ?? &quot;&quot;));
+      setVal(&quot;customerCode2Input&quot;, toPersianDigits(state.customerCode2 ?? &quot;&quot;));
+      setVal(&quot;notesInput&quot;, toPersianDigits(state.notes ?? &quot;&quot;));
+
+      NUMERIC_IDS.forEach((id) =&gt; {
+        const el = document.getElementById(id);
+        el.classList.toggle(&quot;invalid&quot;, isInvalid(el.value));
+      });
+
+      const { rows, autoFinalCost } = computeMetrics();
+
+      rows.forEach((item, index) =&gt; {
+        const tr = document.createElement(&quot;tr&quot;);
+        const t = rowTexts(item, autoFinalCost);
+        const batchCellHtml = index === 0
+          ? `&lt;td&gt;&lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; id=&quot;batchCountInput&quot; class=&quot;${invClass(state.batchCount).trim()}&quot; value=&quot;${escapeHtml(toPersianDigits(state.batchCount ?? &quot;&quot;))}&quot; /&gt;&lt;/td&gt;`
+          : `&lt;td&gt;&lt;/td&gt;`;
+
+        tr.innerHTML = `
+          &lt;td class=&quot;num-out row-num&quot;&gt;${toPersianDigits(index + 1)}&lt;/td&gt;
+          &lt;td class=&quot;col-name&quot;&gt;&lt;input type=&quot;text&quot; data-field=&quot;name&quot; data-id=&quot;${item.id}&quot; value=&quot;${escapeHtml(item.name)}&quot; /&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;input type=&quot;text&quot; inputmode=&quot;decimal&quot; class=&quot;${invClass(item.phrDisplay).trim()}&quot; data-field=&quot;phr&quot; data-id=&quot;${item.id}&quot; value=&quot;${escapeHtml(toPersianDigits(item.phrDisplay))}&quot; /&gt;&lt;/td&gt;
+          ${batchCellHtml}
+          &lt;td class=&quot;num-out&quot;&gt;${t.cons}&lt;/td&gt;
+          &lt;td&gt;&lt;input type=&quot;text&quot; inputmode=&quot;numeric&quot; class=&quot;${invClass(item.priceDisplay).trim()}&quot; data-field=&quot;price&quot; data-id=&quot;${item.id}&quot; value=&quot;${escapeHtml(toPersianDigits(item.priceDisplay))}&quot; /&gt;&lt;/td&gt;
+          &lt;td class=&quot;num-out&quot;&gt;${t.tp}&lt;/td&gt;
+          &lt;td class=&quot;num-out&quot;&gt;${t.cp}&lt;/td&gt;
+          &lt;td&gt;
+            &lt;button class=&quot;btn-danger&quot; data-delete=&quot;${item.id}&quot; title=&quot;حذف ردیف&quot; ${state.items.length &lt;= 1 ? &quot;disabled&quot; : &quot;&quot;}&gt;✕&lt;/button&gt;
+          &lt;/td&gt;
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderPlanSelect();
+      updateSummaryAndChart();
+    }
+
+    function updateSummaryAndChart() {
+      const { totalPhr, totalConsumed, grandTotalPrice, autoFinalCost, autoSalePrice, autoProfit } = computeMetrics();
+
+      document.getElementById(&quot;footerTotalPhrOut&quot;).textContent = fmt(totalPhr, 2);
+      document.getElementById(&quot;totalConsumedOut&quot;).textContent = fmt(totalConsumed, 2);
+      document.getElementById(&quot;footerTotalPriceOut&quot;).textContent = fmt(grandTotalPrice, 0);
+      document.getElementById(&quot;autoFinalCostOut&quot;).textContent = fmt(autoFinalCost, 0);
+      document.getElementById(&quot;autoSalePriceOut&quot;).textContent = fmt(autoSalePrice, 0);
+
+      const profitEl = document.getElementById(&quot;autoProfitOut&quot;);
+      profitEl.textContent = fmt(autoProfit, 0);
+      profitEl.classList.toggle(&quot;profit-negative&quot;, autoProfit &lt; 0);
+      profitEl.classList.toggle(&quot;profit-positive&quot;, autoProfit &gt;= 0);
+
+      document.getElementById(&quot;invalidWarn&quot;).hidden = document.querySelectorAll(&quot;input.invalid&quot;).length === 0;
+
+      document.getElementById(&quot;footerCostPctOut&quot;).textContent = autoFinalCost &gt; 0 ? &quot;۱۰۰٪&quot; : &quot;—&quot;;
+      const dW = parseNumericValue(state.deliveredW), w = Number.isFinite(dW) ? Math.max(0, dW) : 0;
+      const mv = (k) =&gt; { const v = parseNumericValue(state[k]); return Number.isFinite(v) ? v : null; };
+      const mc = mv(&quot;manualFinalCost&quot;), ms = mv(&quot;manualSalePrice&quot;);
+      let mp = mv(&quot;manualProfit&quot;); if (mp === null &amp;&amp; mc !== null &amp;&amp; ms !== null) mp = ms - mc;
+      const setT = (id, v, signed) =&gt; { const e = document.getElementById(id); e.textContent = v === null ? &quot;—&quot; : fmt(v, 0); if (signed) { e.classList.toggle(&quot;profit-negative&quot;, v !== null &amp;&amp; v &lt; 0); e.classList.toggle(&quot;profit-positive&quot;, !(v !== null &amp;&amp; v &lt; 0)); } };
+      setT(&quot;aTC&quot;, autoFinalCost * w); setT(&quot;aTS&quot;, autoSalePrice * w); setT(&quot;aTP&quot;, autoProfit * w, true);
+      setT(&quot;mTC&quot;, mc === null ? null : mc * w); setT(&quot;mTS&quot;, ms === null ? null : ms * w); setT(&quot;mTP&quot;, mp === null ? null : mp * w, true);
+      const nw = parseNumericValue(state.netWithdrawal), dEl = document.getElementById(&quot;weightDiffOut&quot;), nEl = document.getElementById(&quot;netWithdrawOut&quot;);
+      nEl.textContent = Number.isFinite(nw) ? fmt(nw, 2) : &quot;—&quot;;
+      if (Number.isFinite(nw) &amp;&amp; Number.isFinite(dW)) { const d = Math.round((dW - nw) * 100) / 100; dEl.textContent = fmt(Math.abs(d), 2) + (d &gt; 0 ? &quot; +&quot; : d &lt; 0 ? &quot; -&quot; : &quot;&quot;); dEl.className = &quot;kpi-value &quot; + (d &gt; 0 ? &quot;diff-pos&quot; : d &lt; 0 ? &quot;diff-neg&quot; : &quot;&quot;); } else { dEl.textContent = &quot;—&quot;; dEl.className = &quot;kpi-value&quot;; }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&amp;/g, &quot;&amp;amp;&quot;)
+        .replace(/&lt;/g, &quot;&amp;lt;&quot;)
+        .replace(/&gt;/g, &quot;&amp;gt;&quot;)
+        .replace(/&quot;/g, &quot;&amp;quot;&quot;);
+    }
+
+    // ---------- Printing (fit everything on one A4 page) ----------
+    function printReport() {
+      const now = new Date().toLocaleString(&quot;fa-IR&quot;);
+      document.getElementById(&quot;printMeta&quot;).textContent = `تاریخ تهیه گزارش: ${now}`;
+      window.print();
+    }
+
+    window.addEventListener(&quot;beforeprint&quot;, () =&gt; {
+      normalizeDateField();
+      const sc = Number(document.getElementById(&quot;printScaleSelect&quot;).value) / 100 || 1;
+      const c = document.querySelector(&quot;.container&quot;);
+      c.style.zoom = &quot;&quot;;
+      const h = measurePrintHeight();
+      c.style.zoom = Math.max(0.35, Math.min(sc, 1040 / h));
+    });
+
+    // Measures the real height of the print layout (A4 width) with this machine&#x27;s fonts
+    function measurePrintHeight() {
+      const rules = [];
+      for (const sh of document.styleSheets) {
+        let rs; try { rs = sh.cssRules; } catch (_) { continue; }
+        for (const r of rs) if (r.type === CSSRule.MEDIA_RULE &amp;&amp; /print/.test(r.media.mediaText)) rules.push(r);
+      }
+      const html = document.documentElement, b = document.body, sw = html.style.width, bw = b.style.width;
+      rules.forEach((r) =&gt; { r.media.mediaText = &quot;all&quot;; });
+      html.style.width = &quot;748px&quot;; b.style.width = &quot;748px&quot;;
+      const ta = document.getElementById(&quot;notesInput&quot;);
+      ta.style.height = &quot;auto&quot;; ta.style.height = ta.scrollHeight + &quot;px&quot;;
+      const h = document.querySelector(&quot;.container&quot;).getBoundingClientRect().height;
+      rules.forEach((r) =&gt; { r.media.mediaText = &quot;print&quot;; });
+      html.style.width = sw; b.style.width = bw;
+      return Math.max(h, 1);
+    }
+
+    window.addEventListener(&quot;afterprint&quot;, () =&gt; {
+      document.querySelector(&quot;.container&quot;).style.zoom = &quot;&quot;;
+      document.getElementById(&quot;notesInput&quot;).style.height = &quot;&quot;;
+    });
+
+    // ---------- Field bindings ----------
+    function bindField(id, key, formatter, opts = {}) {
+      const el = document.getElementById(id);
+      el.addEventListener(&quot;input&quot;, () =&gt; {
+        const v = applyFormat(el, formatter);
+        state[key] = v;
+        if (opts.numeric) el.classList.toggle(&quot;invalid&quot;, isInvalid(v));
+        saveState();
+        if (opts.update) updateSummaryAndChart();
+        else if (opts.numeric) document.getElementById(&quot;invalidWarn&quot;).hidden = document.querySelectorAll(&quot;input.invalid&quot;).length === 0;
+      });
+    }
+
+    const identity = (v) =&gt; v;
+
+    const dateEl = document.getElementById(&quot;dateInput&quot;);
+    function normalizeDateField() {
+      const v = normalizeDate(dateEl.value);
+      dateEl.value = v;
+      state.date = v;
+      saveState();
+    }
+    dateEl.addEventListener(&quot;input&quot;, () =&gt; {
+      state.date = applyFormat(dateEl, toPersianDigits);
+      saveState();
+    });
+    dateEl.addEventListener(&quot;focus&quot;, () =&gt; dateEl.select());
+    dateEl.addEventListener(&quot;blur&quot;, normalizeDateField);
+    dateEl.addEventListener(&quot;keydown&quot;, (e) =&gt; { if (e.key === &quot;Enter&quot;) dateEl.blur(); });
+
+    bindField(&quot;planNumberInput&quot;, &quot;planNumber&quot;, toPersianDigits);
+    bindField(&quot;productNameInput&quot;, &quot;productName&quot;, identity);
+    bindField(&quot;customerCode1Input&quot;, &quot;customerCode1&quot;, toPersianDigits);
+    bindField(&quot;customerCode2Input&quot;, &quot;customerCode2&quot;, toPersianDigits);
+    bindField(&quot;manualFinalCostInput&quot;, &quot;manualFinalCost&quot;, (v) =&gt; formatPriceInput(v), { numeric: true, update: true });
+    bindField(&quot;manualSalePriceInput&quot;, &quot;manualSalePrice&quot;, (v) =&gt; formatPriceInput(v), { numeric: true, update: true });
+    bindField(&quot;manualProfitInput&quot;, &quot;manualProfit&quot;, (v) =&gt; formatPriceInput(v, true), { numeric: true, update: true });
+    bindField(&quot;notesInput&quot;, &quot;notes&quot;, toPersianDigits);
+    bindField(&quot;deliverInput&quot;, &quot;deliveredW&quot;, (v) =&gt; formatDecimalPersian(v), { numeric: true, update: true });
+    bindField(&quot;markupPctInput&quot;, &quot;markupPct&quot;, (v) =&gt; formatDecimalPersian(v, true), { numeric: true, update: true });
+
+    document.getElementById(&quot;rowsBody&quot;).addEventListener(&quot;input&quot;, (e) =&gt; {
+      const el = e.target;
+
+      if (el.id === &quot;batchCountInput&quot;) {
+        const val = applyFormat(el, (v) =&gt; formatDecimalPersian(v));
+        state.batchCount = val;
+        el.classList.toggle(&quot;invalid&quot;, isInvalid(val));
+        saveState();
+        refreshRowOutputs();
+        updateSummaryAndChart();
+        return;
+      }
+
+      const id = el.dataset.id;
+      const field = el.dataset.field;
+      if (!id || !field) return;
+
+      const target = state.items.find((x) =&gt; x.id === id);
+      if (!target) return;
+
+      if (field === &quot;name&quot;) {
+        target.name = applyFormat(el, toPersianDigits);
+      } else if (field === &quot;phr&quot;) {
+        target.phr = applyFormat(el, (v) =&gt; formatDecimalPersian(v));
+        el.classList.toggle(&quot;invalid&quot;, isInvalid(target.phr));
+      } else if (field === &quot;price&quot;) {
+        target.price = applyFormat(el, (v) =&gt; formatPriceInput(v));
+        el.classList.toggle(&quot;invalid&quot;, isInvalid(target.price));
+      }
+
+      saveState();
+      refreshRowOutputs();
+
+      updateSummaryAndChart();
+    });
+
+    document.getElementById(&quot;rowsBody&quot;).addEventListener(&quot;click&quot;, (e) =&gt; {
+      const delId = e.target.dataset.delete;
+      if (!delId || state.items.length &lt;= 1) return;
+      state.items = state.items.filter((x) =&gt; x.id !== delId);
+      saveState();
+      renderTable();
+    });
+
+    document.getElementById(&quot;addRowBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      state.items.push({
+        id: &quot;item-&quot; + Date.now() + &quot;-&quot; + Math.random().toString(36).slice(2, 6),
+        name: &quot;&quot;,
+        phr: &quot;&quot;,
+        price: &quot;&quot;
+      });
+      saveState();
+      renderTable();
+    });
+
+    // ---------- Plans management ----------
+    document.getElementById(&quot;planSelect&quot;).addEventListener(&quot;change&quot;, (e) =&gt; {
+      const id = e.target.value;
+      if (!store.plans[id]) return;
+      store.currentId = id;
+      state = store.plans[id];
+      persist();
+      renderTable();
+    });
+
+    document.getElementById(&quot;newPlanBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      const id = newId();
+      state = blankState();
+      store.plans[id] = state;
+      store.currentId = id;
+      persist();
+      renderTable();
+      showToast(&quot;برنامه جدید ایجاد شد&quot;);
+    });
+
+    document.getElementById(&quot;deletePlanBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      if (!confirm(&quot;این برنامه برای همیشه حذف شود؟&quot;)) return;
+      delete store.plans[store.currentId];
+      let ids = Object.keys(store.plans);
+      if (!ids.length) {
+        const id = newId();
+        store.plans[id] = blankState();
+        ids = [id];
+      }
+      store.currentId = ids[0];
+      state = store.plans[store.currentId];
+      persist();
+      renderTable();
+      showToast(&quot;برنامه حذف شد&quot;);
+    });
+
+    document.getElementById(&quot;resetBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      if (!confirm(&quot;همه مقادیر این برنامه پاک شود؟ این کار قابل بازگشت نیست.&quot;)) return;
+      state = blankState();
+      store.plans[store.currentId] = state;
+      persist();
+      renderTable();
+      showToast(&quot;فرم پاک شد&quot;);
+    });
+
+    document.getElementById(&quot;exportJsonBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      const blob = new Blob([JSON.stringify(store)], { type: &quot;application/json&quot; });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(&quot;a&quot;);
+      a.href = url;
+      a.download = &quot;production-plans-backup.json&quot;;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(&quot;فایل پشتیبان دانلود شد&quot;);
+    });
+
+    document.getElementById(&quot;importJsonBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+      document.getElementById(&quot;importFile&quot;).click();
+    });
+
+    document.getElementById(&quot;importFile&quot;).addEventListener(&quot;change&quot;, (e) =&gt; {
+      const file = e.target.files &amp;&amp; e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () =&gt; {
+        try {
+          const st = sanitizeStore(JSON.parse(reader.result));
+          if (!st) throw new Error(&quot;bad&quot;);
+          let firstId = null;
+          Object.keys(st.plans).forEach((k) =&gt; {
+            const id = newId();
+            store.plans[id] = st.plans[k];
+            if (!firstId) firstId = id;
+          });
+          store.currentId = firstId;
+          state = store.plans[firstId];
+          persist();
+          renderTable();
+          showToast(&quot;پشتیبان بازیابی شد&quot;);
+        } catch (_) {
+          showToast(&quot;فایل پشتیبان معتبر نیست&quot;);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = &quot;&quot;;
+    });
+
+    document.getElementById(&quot;printBtn&quot;).addEventListener(&quot;click&quot;, printReport);
+
+    document.getElementById(&quot;jpgBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; exportNode(document.querySelector(&quot;.container&quot;), &quot;jpg&quot;, state.productName));
+    document.getElementById(&quot;pdfBtn&quot;).addEventListener(&quot;click&quot;, () =&gt; exportNode(document.querySelector(&quot;.container&quot;), &quot;pdf&quot;, state.productName));
+
+    const scaleSel = document.getElementById(&quot;printScaleSelect&quot;);
+    try {
+      const v = window.localStorage.getItem(&quot;pricing_print_scale&quot;);
+      if (v &amp;&amp; Array.from(scaleSel.options).some((o) =&gt; o.value === v)) scaleSel.value = v;
+    } catch (_) {}
+    scaleSel.addEventListener(&quot;change&quot;, () =&gt; {
+      try { window.localStorage.setItem(&quot;pricing_print_scale&quot;, scaleSel.value); } catch (_) {}
+    });
+
+    
+const H2C=&quot;https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js&quot;,JSPDF=&quot;https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js&quot;;
+function loadScript(u){return new Promise((ok,no)=&gt;{const e=document.createElement(&quot;script&quot;);e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+function saveBlob(b,n){const a=document.createElement(&quot;a&quot;);a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove()}
+async function exportNode(root,type,name){
+try{if(!window.html2canvas)await loadScript(H2C);if(type===&quot;pdf&quot;&amp;&amp;!window.jspdf)await loadScript(JSPDF)}catch(_){showToast(&quot;برای دانلود فایل، اتصال اینترنت لازم است&quot;);return}
+showToast(&quot;در حال ساخت فایل...&quot;);
+try{const cv=await html2canvas(root,{scale:2,backgroundColor:&quot;#ffffff&quot;,useCORS:true,scrollX:-window.scrollX,scrollY:-window.scrollY,ignoreElements:el=&gt;el.classList&amp;&amp;(el.classList.contains(&quot;toolbar&quot;)||el.classList.contains(&quot;warn&quot;)||el.classList.contains(&quot;bar&quot;)||el.classList.contains(&quot;toast&quot;))});
+const base=(String(name||&quot;&quot;).trim()||&quot;form&quot;).replace(/[\\\/:*?&quot;&lt;&gt;|]+/g,&quot;-&quot;);
+if(type===&quot;jpg&quot;){cv.toBlob(b=&gt;saveBlob(b,base+&quot;.jpg&quot;),&quot;image/jpeg&quot;,0.92)}
+else{const J=window.jspdf.jsPDF,w=cv.width,h=cv.height,pdf=new J({orientation:w&gt;h?&quot;l&quot;:&quot;p&quot;,unit:&quot;px&quot;,format:[w,h],hotfixes:[&quot;px_scaling&quot;]});pdf.addImage(cv.toDataURL(&quot;image/jpeg&quot;,0.92),&quot;JPEG&quot;,0,0,w,h);pdf.save(base+&quot;.pdf&quot;)}
+}catch(_){showToast(&quot;ساخت فایل ناموفق بود&quot;)}}
+
+    (function migrateSales() {
+      try {
+        if (localStorage.getItem(&quot;sales_migrated_v1&quot;)) return;
+        const o = JSON.parse(localStorage.getItem(&quot;sales_records_v1&quot;));
+        if (o &amp;&amp; o.records) {
+          Object.values(o.records).forEach((r) =&gt; {
+            const mc = r.manualFinalCost || r.manualCost || &quot;&quot;, ms = r.manualSalePrice || r.manualSale || &quot;&quot;;
+            if (![r.deliveredW, r.withdrawW, mc, ms, r.manualProfit].some((x) =&gt; String(x || &quot;&quot;).trim())) return;
+            let id = Object.keys(store.plans).find((k) =&gt; store.plans[k].job === r.job);
+            if (!id) {
+              id = newId(); const b = blankState(); if (r.job) b.job = r.job;
+              b.date = r.date || &quot;&quot;; b.productName = r.productName || r.product || &quot;&quot;;
+              b.customerCode1 = r.customerCode1 || &quot;&quot;; b.customerCode2 = r.customerCode2 || &quot;&quot;;
+              store.plans[id] = b;
+            }
+            const t = store.plans[id];
+            t.withdrawW = r.withdrawW || &quot;&quot;; t.deliveredW = r.deliveredW || &quot;&quot;;
+            if (!t.manualFinalCost) t.manualFinalCost = mc; if (!t.manualSalePrice) t.manualSalePrice = ms; if (!t.manualProfit) t.manualProfit = r.manualProfit || &quot;&quot;;
+          });
+          persist();
+        }
+        localStorage.setItem(&quot;sales_migrated_v1&quot;, &quot;1&quot;);
+      } catch (_) {}
+    })();
+
+const SYNC_FORM=&quot;price&quot;,SYNC_KEYS=[&quot;planNumber&quot;, &quot;batchCount&quot;, &quot;date&quot;, &quot;productName&quot;, &quot;customerCode1&quot;, &quot;customerCode2&quot;, &quot;manualFinalCost&quot;, &quot;manualSalePrice&quot;, &quot;manualProfit&quot;],SYNC_ITEMS=true,SYNC_TOUCH=false,SYNC_RO=[&quot;netWithdrawal&quot;];
+function syncPost(m){try{parent.postMessage(Object.assign({sync:1,src:SYNC_FORM},m),&quot;*&quot;)}catch(_){}}
+function syncSnap(){const f={};SYNC_KEYS.forEach(k=&gt;f[k]=state[k]??&quot;&quot;);if(SYNC_ITEMS)f.items=state.items.map(i=&gt;({id:i.id,name:i.name,phr:i.phr}));return f}
+let syncMute=false,syncLastJob=state.job,syncLastSnap=JSON.stringify(syncSnap());
+function syncOut(){if(syncMute)return;const s=syncSnap(),j=JSON.stringify(s);if(state.job!==syncLastJob||j!==syncLastSnap){syncLastJob=state.job;syncLastSnap=j;syncPost({type:&quot;fields&quot;,job:state.job,fields:s})}}
+function saveState(){saveState_orig();if(SYNC_TOUCH)syncPost({type:&quot;touch&quot;});syncOut()}
+function renderTable(){renderTable_orig();syncOut()}
+window.addEventListener(&quot;message&quot;,e=&gt;{const m=e.data;if(!m||!m.sync||m.src===SYNC_FORM)return;
+if(m.type===&quot;touch&quot;){return}
+if(m.type!==&quot;fields&quot;||!m.job)return;
+const BAG=store.plans;let id=Object.keys(BAG).find(k=&gt;BAG[k].job===m.job);
+if(!id){id=newId();const b=blankState();b.job=m.job;BAG[id]=b}
+store.currentId=id;state=BAG[id];const f=m.fields||{};
+SYNC_KEYS.concat(SYNC_RO).forEach(k=&gt;{if(k in f)state[k]=f[k]});
+if(SYNC_ITEMS&amp;&amp;Array.isArray(f.items)){const old=state.items;state.items=f.items.map(x=&gt;({id:x.id,name:x.name,phr:x.phr,price:(old.find(y=&gt;y.id===x.id)||{}).price||&quot;&quot;}))}
+syncMute=true;syncLastJob=state.job;syncLastSnap=JSON.stringify(syncSnap());
+saveState_orig();renderTable_orig();syncMute=false;if(SYNC_TOUCH)syncPost({type:&quot;touch&quot;})});
+
+    showStorageWarn();
+    renderTable();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+<script>
+const $=id=>document.getElementById(id);
+const TABS=["prod","price"];
+function show(t){TABS.forEach(x=>{$("p-"+x).classList.toggle("active",x===t);$("t-"+x).classList.toggle("active",x===t)});try{localStorage.setItem("app_tab",t)}catch(_){}}
+TABS.forEach(x=>$("t-"+x).addEventListener("click",()=>show(x)));
+window.addEventListener("message",e=>{const m=e.data;if(!m||!m.sync)return;document.querySelectorAll("iframe").forEach(f=>{if(f.contentWindow&&f.contentWindow!==e.source)f.contentWindow.postMessage(m,"*")})});
+let t0="prod";try{t0=localStorage.getItem("app_tab")||"prod"}catch(_){}show(TABS.includes(t0)?t0:"prod");
+</script></body></html>
